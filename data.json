@@ -1,6 +1,6 @@
 {
   "aliyun": {
-    "updated": "2026-11-29 19:07",
+    "updated": "2026-11-29 22:14",
     "instances": [
       {
         "instanceId": "i-2ze519nh00d4m0gulmnz",
@@ -16,8 +16,8 @@
         "publicIp": "101.200.229.90",
         "privateIp": "172.25.234.150",
         "created": "2026-11-27T06:01Z",
-        "cpu": 56.9,
-        "mem": 29.4,
+        "cpu": 33.2,
+        "mem": 29.8,
         "disk": 52.0
       }
     ],
@@ -50,16 +50,16 @@
     "publicIp": "101.200.229.90",
     "privateIp": "172.25.234.150",
     "created": "2026-11-27T06:01Z",
-    "cpu": 56.9,
-    "mem": 29.4,
+    "cpu": 33.2,
+    "mem": 29.8,
     "disk": 52.0,
     "count": 1,
     "cost": {
       "month": "2026-11",
       "period": "2026-11-01 至 2026-11-30",
-      "payable": 1.06,
-      "catalog": 353.06,
-      "deducted": 352.0,
+      "payable": 1.09,
+      "catalog": 354.19,
+      "deducted": 353.1,
       "items": [
         {
           "name": "节省计划",
@@ -69,14 +69,14 @@
         },
         {
           "name": "云服务器 ECS",
-          "catalog": 51.9989,
+          "catalog": 53.0989,
           "payable": 0.0,
           "note": "按量付费 · 1 台"
         },
         {
           "name": "函数计算",
-          "catalog": 1.045,
-          "payable": 1.045,
+          "catalog": 1.078,
+          "payable": 1.078,
           "note": "立橙 chat 接口"
         },
         {
@@ -94,7 +94,7 @@
       ],
       "source": "BssOpenApi · 实时"
     },
-    "costUpdated": "2026-11-29 19:07",
+    "costUpdated": "2026-11-29 22:14",
     "trial": {
       "quota": 300,
       "used": 43.476,
@@ -114,30 +114,30 @@
       }
     }
   },
-  "updated": "2026-11-27",
-  "genAt": "11-29 19:07",
+  "updated": "2026-11-29",
+  "genAt": "11-29 22:14",
   "meters": [
     {
       "name": "*凌志",
       "no": "3700272293458",
-      "balance": -329.85,
-      "day": 33.06,
-      "avg6": 48.91,
+      "balance": -374.7,
+      "day": 33.48,
+      "avg6": 47.2,
       "yearKwh": 3738,
       "yearFee": 2089.72,
       "status": "neg",
-      "sum6": 293.46
+      "sum6": 283.19
     },
     {
       "name": "*立国",
       "no": "3750037351078",
       "balance": 47.25,
-      "day": 0.24,
-      "avg6": 0.4,
+      "day": 0.25,
+      "avg6": 0.28,
       "yearKwh": 167,
       "yearFee": 91.34,
       "status": "ok",
-      "sum6": 2.42
+      "sum6": 1.71
     }
   ],
   "drives": [
@@ -149,17 +149,17 @@
       "files": 51802,
       "bytes": 173105439243,
       "gb": 161.22,
-      "pct": 15.5
+      "pct": 15.4
     },
     {
       "name": "阿里云盘",
       "key": "ali",
       "color": "#ffb347",
       "ico": "阿",
-      "files": 19075,
-      "bytes": 843589029450,
-      "gb": 785.65,
-      "pct": 75.5
+      "files": 19077,
+      "bytes": 843590826561,
+      "gb": 785.66,
+      "pct": 75.1
     },
     {
       "name": "123云盘",
@@ -176,10 +176,10 @@
       "key": "wopan",
       "color": "#22ff9c",
       "ico": "联",
-      "files": 16044,
-      "bytes": 81596050791,
-      "gb": 75.99,
-      "pct": 7.3
+      "files": 17888,
+      "bytes": 87669455782,
+      "gb": 81.65,
+      "pct": 7.8
     }
   ],
   "tasks": [
@@ -222,11 +222,11 @@
   "signs": [
     {
       "t": "京东",
-      "r": "已签到 +15 京豆（京豆 152）"
+      "r": "已签到 +18 京豆（京豆 170）"
     },
     {
       "t": "淘粉吧",
-      "r": "已签到 +3 积分（余额 32）"
+      "r": "已签到 +3 积分（余额 35）"
     }
   ],
   "heat": [
@@ -249,22 +249,26 @@
     {
       "d": "11-27",
       "v": 33.3
+    },
+    {
+      "d": "11-29",
+      "v": 33.73
     }
   ],
   "unicom": {
-    "updated": "2026-11-26 18:14:05",
+    "updated": "2026-11-29 17:39:53",
     "items": [
       {
         "no": "132****5601",
-        "plan": "",
-        "flowTotal": "",
-        "flowUsed": "",
-        "flowRemain": "",
+        "plan": "4G全国流量王8元套餐",
+        "flowTotal": "400MB",
+        "flowUsed": "0MB",
+        "flowRemain": "400MB",
         "smsUsed": 0,
         "smsRemain": 0,
-        "status": "wait",
-        "note": "登录态失效待重新登录：余量查询页提示“登录信息异常，暂无法为您服务，请重新登录或稍后再试~”，门户首页亦显示“欢迎来到中",
-        "updated": "2026-11-26 18:14:05"
+        "status": "ok",
+        "note": "通用流量200MB当月+200MB上月结转=400MB；语音共30分钟已用30+套外6分钟、剩余0分钟；短信0条。流量/",
+        "updated": "2026-11-29 17:39:53"
       },
       {
         "no": "132****5602",
@@ -280,15 +284,15 @@
       },
       {
         "no": "132****5605",
-        "plan": "",
-        "flowTotal": "",
-        "flowUsed": "",
-        "flowRemain": "",
+        "plan": "联通智家全屋光宽带99元-套内5G主卡（首月按天折算）",
+        "flowTotal": "96.32GB",
+        "flowUsed": "40.55GB",
+        "flowRemain": "55.77GB",
         "smsUsed": 0,
         "smsRemain": 0,
-        "status": "wait",
-        "note": "登录态失效待重新登录：余量查询页提示“登录信息异常，暂无法为您服务，请重新登录或稍后再试~”，门户首页亦显示“欢迎来到中",
-        "updated": "2026-11-26 18:14:05"
+        "status": "ok",
+        "note": "共享含结转50GB当月+46.32GB结转=96.32GB；语音共1000分钟已用788、剩余212；短信0条；另有联通",
+        "updated": "2026-11-29 17:39:53"
       }
     ]
   },
@@ -299,12 +303,12 @@
     "branch": "main",
     "language": "Python",
     "files": 87,
-    "commits": 217,
+    "commits": 220,
     "branches": 3,
     "stars": 0,
     "forks": 0,
     "url": "https://github.com/zhaoliguo5601/licheng-data-center",
-    "updated": "11-28 23:46",
+    "updated": "11-29 22:14",
     "types": [
       {
         "name": "Python",
@@ -329,6 +333,21 @@
     ],
     "recent": [
       {
+        "sha": "c898ae5",
+        "msg": "data: 修正ECS账单备注为1台（杭州机已释放）",
+        "time": "11-29 19:08"
+      },
+      {
+        "sha": "32de405",
+        "msg": "data: 2026-11-29 19:07 刷新阿里云ECS（剔除已释放杭州机，北京机实况+本月账单）",
+        "time": "11-29 19:07"
+      },
+      {
+        "sha": "812d2bd",
+        "msg": "data: 2026-11-28 23:46 自动刷新快照",
+        "time": "11-28 23:46"
+      },
+      {
         "sha": "947485b",
         "msg": "chore(secrets): 百炼备用通道密钥加密留档（ops_backup.key 加密，明文不入库）",
         "time": "11-28 10:27"
@@ -342,31 +361,16 @@
         "sha": "a56c307",
         "msg": "feat(ai): 百炼通道优先、火山降为备用（对话 0.9s 级）",
         "time": "11-28 08:46"
-      },
-      {
-        "sha": "4653ab9",
-        "msg": "feat(ai): 主通道欠费 403 时自动切百炼备用 Worker（对话/识别/朗读），前端双通道重试",
-        "time": "11-28 07:58"
-      },
-      {
-        "sha": "76d4d67",
-        "msg": "fix(web): 提示音每次按下都响（独立 AudioContext）；状态灯只做指示不再唤起录音",
-        "time": "11-28 07:38"
-      },
-      {
-        "sha": "525a6f2",
-        "msg": "feat(web): Siri 式提示音只在语音入口（按住说话/状态灯）触发，微微延后到按下瞬间",
-        "time": "11-28 07:30"
       }
     ]
   },
-  "capturedAt": "2026-11-29 19:07:15",
+  "capturedAt": "2026-11-29 22:14:59",
   "jd": {
     "source": "browser_session",
-    "updated": "2026-11-28 21:42",
+    "updated": "2026-11-29 21:41",
     "walletBalance": 0.0,
     "giftCard": 0.0,
-    "beans": 152,
+    "beans": 170,
     "coupon": 3,
     "orders": {
       "waitPay": 0,
@@ -422,17 +426,22 @@
       "done": true,
       "state": "已签到",
       "tasks": [],
-      "date": "2026-11-28",
-      "gain": 15,
-      "streak": 4,
+      "date": "2026-11-29",
+      "gain": 18,
+      "streak": 5,
       "note": "03:57 网页端签到 +15 京豆（天天签到），京豆 94→109；11-25 已签 +18，连签 2 天",
-      "lastPrev": "2026-11-27 网页端天天签到领京豆 +28"
+      "lastPrev": "2026-11-28 网页端天天签到领京豆 +15"
     },
     "account": "zg9885c7jril30",
     "loginState": "ok",
-    "beansCash": 1.52,
+    "beansCash": 1.7,
     "baitiao": "去开通",
     "beanRecords": [
+      {
+        "name": "网页端天天签到领京豆",
+        "time": "2026-11-29 21:41:39",
+        "delta": 18
+      },
       {
         "name": "网页端天天签到领京豆",
         "time": "2026-11-28 21:42:28",
@@ -452,25 +461,20 @@
         "name": "网页端天天签到领京豆",
         "time": "2026-11-25 21:47:19",
         "delta": 18
-      },
-      {
-        "name": "活动奖励京豆",
-        "time": "2026-11-23 23:59:23",
-        "delta": 2
       }
     ]
   },
-  "drivesUpdated": "2026-11-28 23:45:55",
-  "driveFiles": 87658,
-  "driveBytes": 1117239538512.0,
+  "drivesUpdated": "2026-11-29 21:40:41",
+  "driveFiles": 89504,
+  "driveBytes": 1123314740614.0,
   "tfb": {
     "source": "browser_session",
     "account": "乐邦cheng",
-    "updated": "2026-11-28 21:43",
+    "updated": "2026-11-29 21:43",
     "rebate": {
       "total": 470.49,
-      "tracking": 0,
-      "pending": 0,
+      "tracking": 1,
+      "pending": 1,
       "paid": 1,
       "last": {
         "name": "60D高密度沙发海绵垫定做加厚加硬实木红木椅子垫卡座屁股垫定制",
@@ -481,7 +485,7 @@
       "paidOut": 63.9
     },
     "points": {
-      "available": 32,
+      "available": 35,
       "expire": {
         "points": 5,
         "date": "2027-01-01"
@@ -494,19 +498,19 @@
       ]
     },
     "sign": {
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "done": true,
       "gain": 3,
-      "streak": 5,
-      "from": 29,
-      "to": 32
+      "streak": 6,
+      "from": 32,
+      "to": 35
     },
     "loginState": "ok",
     "signNote": null
   },
   "kuaidi": {
-    "updated": "2026-11-28 23:45",
-    "source": "jd_order_detail",
+    "updated": "2026-11-29 21:45",
+    "source": "jd_order_page",
     "numbers": [
       {
         "who": "赵立国",
@@ -550,7 +554,7 @@
       "people": 3
     },
     "failedWaybills": [],
-    "note": "23:45 复核京东订单页：近3个月 3 笔（1已完成/2已取消），无新增运单；JDVB71711044988 保持已签收（2026-10-31 15:57 本人签收 济南仲宫站 李峰，订单 3665410005722334 京喜自营 ¥1.00）",
+    "note": "京东订单页复核：近3个月3笔（1已完成/2已取消），无新增运单；JDVB71711044988 仍为已签收（订单页原文：您的订单已由【本人签收】…济南仲宫站 李峰）",
     "loginState": "ok"
   },
   "media": {
@@ -576,7 +580,7 @@
     "snapany": {
       "balance": 46,
       "note": "HTTPError: HTTP Error 503: Service Unavailable",
-      "updated": "2026-11-28 23:46"
+      "updated": "2026-11-29 22:14"
     },
     "recent": [
       {
