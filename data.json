@@ -1,6 +1,6 @@
 {
   "aliyun": {
-    "updated": "2026-11-28 23:46",
+    "updated": "2026-11-29 19:07",
     "instances": [
       {
         "instanceId": "i-2ze519nh00d4m0gulmnz",
@@ -16,27 +16,9 @@
         "publicIp": "101.200.229.90",
         "privateIp": "172.25.234.150",
         "created": "2026-11-27T06:01Z",
-        "cpu": 8.2,
-        "mem": 39.2,
-        "disk": 48.0
-      },
-      {
-        "instanceId": "i-bp18s86ywk5nuer5i4k7",
-        "instanceName": "iZwk5nuer5i4k7Z",
-        "region": "华东1（杭州）",
-        "regionId": "cn-hangzhou",
-        "status": "Running",
-        "chargeType": "按量付费",
-        "spec": "ecs.e-c1m2.large · 2核4G",
-        "cpuCount": 2,
-        "memGb": 4.0,
-        "os": "Windows Server  2022 数据中心版 64位中文版",
-        "publicIp": "121.41.209.87",
-        "privateIp": "172.24.136.98",
-        "created": "2026-11-27T06:35Z",
-        "cpu": 32.8,
-        "mem": 83.1,
-        "disk": 63.0
+        "cpu": 56.9,
+        "mem": 29.4,
+        "disk": 52.0
       }
     ],
     "rules": [
@@ -68,16 +50,16 @@
     "publicIp": "101.200.229.90",
     "privateIp": "172.25.234.150",
     "created": "2026-11-27T06:01Z",
-    "cpu": 8.2,
-    "mem": 39.2,
-    "disk": 48.0,
-    "count": 2,
+    "cpu": 56.9,
+    "mem": 29.4,
+    "disk": 52.0,
+    "count": 1,
     "cost": {
       "month": "2026-11",
       "period": "2026-11-01 至 2026-11-30",
-      "payable": 0.91,
-      "catalog": 345.0,
-      "deducted": 344.1,
+      "payable": 1.06,
+      "catalog": 353.06,
+      "deducted": 352.0,
       "items": [
         {
           "name": "节省计划",
@@ -87,14 +69,14 @@
         },
         {
           "name": "云服务器 ECS",
-          "catalog": 44.0969,
+          "catalog": 51.9989,
           "payable": 0.0,
           "note": "按量付费 · 2 台"
         },
         {
           "name": "函数计算",
-          "catalog": 0.891,
-          "payable": 0.891,
+          "catalog": 1.045,
+          "payable": 1.045,
           "note": "立橙 chat 接口"
         },
         {
@@ -105,13 +87,14 @@
         },
         {
           "name": "表格存储",
-          "catalog": 0.0031,
-          "payable": 0.0031,
+          "catalog": 0.0034,
+          "payable": 0.0034,
           "note": "KV 落库"
         }
       ],
       "source": "BssOpenApi · 实时"
     },
+    "costUpdated": "2026-11-29 19:07",
     "trial": {
       "quota": 300,
       "used": 43.476,
@@ -129,11 +112,10 @@
         "used": 0,
         "limit": 200
       }
-    },
-    "costUpdated": "2026-11-28 23:46"
+    }
   },
   "updated": "2026-11-27",
-  "genAt": "11-28 23:46",
+  "genAt": "11-29 19:07",
   "meters": [
     {
       "name": "*凌志",
@@ -378,7 +360,7 @@
       }
     ]
   },
-  "capturedAt": "2026-11-28 23:46:12",
+  "capturedAt": "2026-11-29 19:07:15",
   "jd": {
     "source": "browser_session",
     "updated": "2026-11-28 21:42",
