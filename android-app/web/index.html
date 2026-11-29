@@ -1811,7 +1811,7 @@ requestAnimationFrame(frame);
   <div class="lc-panel">
     <div class="lc-head">
       <select id="lcModel" aria-label="选择模型">
-        <option value="auto" selected>自动分派（母AI调度）</option>
+        <option value="auto" selected>自动分派（额度均衡）</option>
         <option value="lite">豆包 2.1 Lite</option>
         <option value="turbo">豆包 2.1 Turbo</option>
         <option value="glm">GLM 5.3 Flash</option>
@@ -1820,7 +1820,7 @@ requestAnimationFrame(frame);
         <option value="ds-econ">DeepSeek V4.1 经济版</option>
       </select>
       <button id="lcModelTrigger" type="button" aria-label="选择模型" title="滚轮滑动选择模型">
-        <span class="pt-name">自动分派（母AI调度）</span>
+        <span class="pt-name">自动分派（额度均衡）</span>
         <svg class="pt-arrow" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
       </button>
       <button id="lmFab" aria-label="立橙音乐" title="立橙音乐">♪</button>
@@ -2053,7 +2053,7 @@ requestAnimationFrame(frame);
     modelSel.innerHTML='';
     var cn=document.createElement('optgroup'); cn.label='国内 · 方舟';
     var gl=document.createElement('optgroup'); gl.label='海外 · 预留';
-    var ao=document.createElement('option'); ao.value='auto'; ao.textContent='自动分派（母AI调度）'; cn.appendChild(ao);
+    var ao=document.createElement('option'); ao.value='auto'; ao.textContent='自动分派（额度均衡）'; cn.appendChild(ao);
     list.forEach(function(m){
       modelColor[m.key]=m.color;
       var o=document.createElement('option');
