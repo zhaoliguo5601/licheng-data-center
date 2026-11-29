@@ -602,7 +602,7 @@
   ]
  },
  "volc": {
-  "updated": "11-30 06:15",
+  "updated": "11-30 06:53",
   "account": {
    "balance": 4.16,
    "month": "2026-11",
@@ -613,9 +613,16 @@
    "total": 0.85,
    "items": [
     {
-     "name": "语音合成 · 豆包语音合成模型2.0",
+     "name": "语音合成-豆包语音合成模型2.0",
      "payable": 0.85,
-     "note": "API 字数小时结 · 大模型推理 ¥0.00"
+     "catalog": 0.92,
+     "note": "1 条账单"
+    },
+    {
+     "name": "对象存储-资源包",
+     "payable": 0.0,
+     "catalog": 37.14,
+     "note": "1 条账单"
     }
    ]
   },
@@ -804,6 +811,7 @@
     "short": "DeepSeek-V4-pro"
    }
   ],
-  "note": "Kimi / 智谱 / DeepSeek 保留开通，仅消耗免费额度，用完自动暂停；站内后端只用豆包 6 个模型。"
+  "note": "Kimi / 智谱 / DeepSeek 保留开通，仅消耗免费额度，用完自动暂停；站内后端只用豆包 6 个模型。",
+  "source": "open.volcengineapi.com · 只读子用户 lcdc-dash"
  }
 }

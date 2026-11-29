@@ -2311,14 +2311,14 @@ void main(){ gl_FragColor=vec4(0.72,0.84,1.0,vA*0.42); }`;
     html+=`<div class="cell" style="grid-column:1/-1;padding:10px 12px">
       <div class="k" style="margin-bottom:6px">本月费用分项</div>
       <table style="width:100%;border-collapse:collapse;font-size:11.5px">
-        <tr style="opacity:.45;font-size:10.5px"><th style="text-align:left;padding:2px 0">项目</th><th style="text-align:right">实付</th><th style="text-align:right">说明</th></tr>
+        <tr style="opacity:.45;font-size:10.5px"><th style="text-align:left;padding:2px 0">项目</th><th style="text-align:right">目录价</th><th style="text-align:right">实付</th></tr>
         ${C.items.map(it=>`<tr>
           <td style="padding:4px 0;opacity:.85">${it.name}</td>
+          <td style="padding:4px 0;text-align:right;opacity:.6">${money(it.catalog)}</td>
           <td style="padding:4px 0;text-align:right;color:${(it.payable||0)>0.005?"#ffb347":"#22ff9c"}">${money(it.payable)}</td>
-          <td style="padding:4px 0;text-align:right;opacity:.5;font-size:10.5px">${it.note||""}</td>
         </tr>`).join("")}
       </table>
-      <div style="font-size:10.5px;opacity:.5;margin-top:6px">${V.note||""}</div>
+      <div style="font-size:10.5px;opacity:.5;margin-top:6px">${V.note||""}${V.source?" · "+V.source:""}</div>
     </div>`;
   }
   document.getElementById("volcModels").innerHTML=html;
