@@ -2300,8 +2300,7 @@ void main(){ gl_FragColor=vec4(0.72,0.84,1.0,vA*0.42); }`;
       <tr style="opacity:.45;font-size:10px"><th style="text-align:left;padding:2px 0;width:52%">模型 / 用途</th><th style="text-align:right;width:22%">剩余</th><th style="text-align:right;width:26%">剩余比例</th></tr>
       ${models.map(m=>`<tr title="${m.name} · ${m.vendor}">
         <td style="padding:2px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">
-          <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:${vcol[m.vendor]||"#8899aa"};margin-right:5px;vertical-align:1px"></span>${m.name}
-          <span style="opacity:.42;font-size:9.5px">${m.status==="未开通"?"未开通":m.role}</span></td>
+          <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:${vcol[m.vendor]||"#8899aa"};margin-right:5px;vertical-align:1px"></span>${m.name}<span style="display:block;opacity:.42;font-size:9px;margin-left:10px">${m.status==="未开通"?"未开通":m.role} · ${m.vendor}</span></td>
         <td style="padding:2px 0;text-align:right;font-size:10.5px;color:${m.leftPct>=90?"#22ff9c":m.leftPct>=60?"#ffb347":"#ff4d6d"}">${m.left.toLocaleString()}</td>
         <td style="padding:2px 4px 2px 0;text-align:right"><div class="bar" style="height:4px;margin-top:0"><i style="width:${m.leftPct}%;background:linear-gradient(90deg,${m.leftPct>=90?"#22ff9c":m.leftPct>=60?"#ffb347":"#ff4d6d"},#00e5ff)"></i></div><span style="font-size:9.5px;opacity:.5">${m.leftPct}%</span></td>
       </tr>`).join("")}
