@@ -356,6 +356,97 @@ main{display:contents}
 .gh-foot a{color:#8fe9ff;text-decoration:none}
 
 /* ============ 固定大屏：不再使用响应式断点，整体等比缩放 ============ */
+/* ===== 地图态势面板（高德 / 百度 / 腾讯 三引擎） ===== */
+.mp-tabs{display:flex;align-items:center;gap:6px;margin:0 0 9px;flex:none}
+.mp-tab{padding:4px 10px;border-radius:999px;border:1px solid rgba(140,200,220,.22);
+  background:rgba(140,200,220,.05);color:#8fb8c6;font-size:11px;cursor:pointer;transition:.18s}
+.mp-tab.on{border-color:rgba(34,255,156,.45);background:rgba(34,255,156,.10);color:#c8ffe4;
+  box-shadow:0 0 12px rgba(34,255,156,.14)}
+.mp-cfg{margin-left:auto;border-color:rgba(255,182,220,.22);background:rgba(255,182,220,.05);color:#ffb7dc}
+#mapPanel{display:flex;flex-direction:column}
+.mp-box{position:relative;flex:1;min-height:180px;border-radius:12px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);background:#050a10;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+#mpMap{position:absolute;inset:0}
+.dv-bar{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:6px;min-height:22px;flex:none}
+.dv-bar::-webkit-scrollbar{height:0}
+.dv-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:11px;color:#cfd8e3;white-space:nowrap;cursor:pointer;flex:none}
+.dv-chip.on{border-color:rgba(74,222,128,.65);color:#c8f7d8;background:rgba(74,222,128,.10)}
+.dv-chip em{font-style:normal;opacity:.55;font-size:10px}
+.dv-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px rgba(74,222,128,.8)}
+.dv-dot.off{background:#6b7280;box-shadow:none}
+.dv-none{font-size:11px;color:#7d8794}
+.mp-mask{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;text-align:center;padding:16px;background:
+  radial-gradient(120% 90% at 50% 30%,rgba(6,20,28,.7),rgba(3,8,12,.92))}
+.mp-mask-t{font-size:12px;color:#bfe9ff;letter-spacing:.12em}
+.mp-mask-d{font-size:11px;line-height:1.7;color:#7fa8b6}
+.mp-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;font-size:11px;color:#7fa8b6;flex:none}
+.mp-meta b{color:#bfe9ff;font-weight:600;word-break:break-all}
+.mp-keys{position:fixed;z-index:10010;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(360px,88vw);padding:16px 18px;border-radius:14px;display:none;
+  background:rgba(8,14,24,.92);border:1px solid rgba(255,182,220,.16);
+  box-shadow:0 24px 60px rgba(0,0,0,.6);font-size:12px;color:#bfe9ff}
+.mp-keys.on{display:block}
+.mp-keys h3{font-size:13px;margin:0 0 4px;letter-spacing:.1em;color:#ffb7dc}
+.mp-keys p{margin:0 0 10px;font-size:11px;line-height:1.6;color:#7fa8b6}
+.mp-keys label{display:block;margin-bottom:8px;font-size:11px;color:#8fb8c6}
+.mp-keys input{width:100%;margin-top:4px;padding:7px 9px;border-radius:8px;font-size:12px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(140,200,220,.2);color:#eafcff;outline:none}
+.mp-keys a{color:#5ad0e8;text-decoration:none}
+.mp-keys .row{display:flex;gap:8px;margin-top:12px}
+.mp-keys button{flex:1;padding:8px;border-radius:9px;cursor:pointer;font-size:12px;
+  border:1px solid rgba(34,255,156,.4);background:rgba(34,255,156,.12);color:#c8ffe4}
+.mp-keys button.ghost{border-color:rgba(140,200,220,.25);background:transparent;color:#8fb8c6}
+.mp-dark{filter:invert(.92) hue-rotate(180deg) saturate(.72) contrast(.92)}
+
+/* ===== 第三屏：地图全屏 ===== */
+.mf{position:fixed;inset:0;z-index:9000;display:none;flex-direction:column;color:#cfd8e3;
+  background:radial-gradient(120% 100% at 50% 0%,#071018 0%,#04080d 60%,#020507 100%)}
+.mf.on{display:flex}
+.mf-head{display:flex;align-items:center;gap:12px;padding:11px 20px;flex:none;
+  border-bottom:1px solid rgba(94,234,212,.14);background:linear-gradient(180deg,rgba(12,26,33,.92),rgba(6,14,19,.55))}
+.mf-back{padding:7px 15px;border-radius:999px;border:1px solid rgba(94,234,212,.35);background:rgba(94,234,212,.08);
+  color:#bff5e8;font-size:12px;cursor:pointer;transition:.18s}
+.mf-back:hover{background:rgba(94,234,212,.18);box-shadow:0 0 16px rgba(94,234,212,.25)}
+.mf-title{font-size:15px;letter-spacing:.1em;color:#e6fffa;font-weight:600}
+.mf-date{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:#8aa0ae}
+.mf-date input{background:#08131a;border:1px solid rgba(140,200,220,.25);color:#bfe9ff;border-radius:8px;
+  padding:6px 10px;font-size:12px;color-scheme:dark}
+.mf-body{flex:1;display:flex;min-height:0}
+.mf-dev{width:244px;flex:none;border-right:1px solid rgba(94,234,212,.12);padding:12px 10px;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(8,19,26,.75),rgba(4,10,14,.35))}
+.mf-dev::-webkit-scrollbar{width:0}
+.mf-dev-t{font-size:11px;color:#7d93a1;letter-spacing:.12em;margin:2px 0 10px 4px}
+.mf-dev-i{padding:9px 10px;border-radius:10px;cursor:pointer;margin-bottom:8px;
+  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);transition:.16s}
+.mf-dev-i:hover{border-color:rgba(94,234,212,.4)}
+.mf-dev-i.on{border-color:rgba(74,222,128,.62);background:rgba(74,222,128,.10);box-shadow:0 0 14px rgba(74,222,128,.12)}
+.mf-dev-n{display:flex;align-items:center;gap:6px;font-size:12px;color:#dfe9f2}
+.mf-dev-s{font-size:10.5px;color:#7d93a1;margin-top:3px;line-height:1.5}
+.mf-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px rgba(74,222,128,.8);flex:none}
+.mf-dot.off{background:#6b7280;box-shadow:none}
+.mf-stage{flex:1;min-width:0;padding:10px 14px;display:flex}
+.mf-stage #mapPanel{flex:1;min-width:0}
+.mf-time{flex:none;display:flex;align-items:center;gap:16px;padding:10px 22px 14px;
+  border-top:1px solid rgba(94,234,212,.14);background:linear-gradient(0deg,rgba(12,26,33,.92),rgba(6,14,19,.45))}
+.mf-play{padding:8px 20px;border-radius:999px;border:1px solid rgba(94,234,212,.4);background:rgba(94,234,212,.10);
+  color:#bff5e8;font-size:12px;cursor:pointer;flex:none;transition:.18s}
+.mf-play.on{background:rgba(74,222,128,.20);border-color:rgba(74,222,128,.72);color:#c8ffe4}
+.mf-range{flex:1;-webkit-appearance:none;height:4px;border-radius:2px;outline:none;cursor:pointer;
+  background:linear-gradient(90deg,#2dd4bf,#34d399,#22d3ee)}
+.mf-range::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:#5eead4;box-shadow:0 0 12px rgba(94,234,212,.95)}
+.mf-clock{font-size:12px;color:#a9c3d1;min-width:120px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.mf-tip{font-size:11px;color:#5f7684;flex:none}
+.mf.on #mfStage #mpMeta{display:none}
+.mf.on #mfStage #mpDevs{display:none}
+.mf.on #mpFull{display:none}
+.mf.on #mfStage #mapPanel h2{margin-bottom:6px}
+.mf-dev-n .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf-cnt{font-size:11px;color:#5eead4;opacity:.8;letter-spacing:.05em;margin-left:8px}
+.mp-full{border-color:rgba(94,234,212,.32);background:rgba(94,234,212,.06);color:#bff5e8}
+#mapPanel h2{cursor:pointer}
 </style>
 </head>
 <body>
@@ -430,6 +521,32 @@ main{display:contents}
 
   <!-- 轮播板块池：由脚本挂载到左右槽 -->
   <div id="panelPool" class="pool">
+    <!-- 地图态势：高德 / 百度 / 腾讯 -->
+    <section class="panel" id="mapPanel" style="--accent:var(--green)">
+      <h2>地图态势 <span class="tag" id="mapTag">未配置 Key</span></h2>
+      <div class="mp-tabs">
+        <button type="button" class="mp-tab on" data-e="amap">高德</button>
+        <button type="button" class="mp-tab" data-e="bmap">百度</button>
+        <button type="button" class="mp-tab" data-e="qq">腾讯</button>
+        <button type="button" class="mp-tab mp-cfg" id="mpCfg">Key 配置</button>
+        <button type="button" class="mp-tab mp-full" id="mpFull" title="放大到整屏（第三屏）">⛶ 全屏</button>
+      </div>
+      <div class="mp-box">
+        <div id="mpMap"></div>
+        <div class="mp-mask" id="mpMask">
+          <div class="mp-mask-t">地图引擎未就绪</div>
+          <div class="mp-mask-d">点「Key 配置」填入开放平台 Key<br>个人开发者可免费申请，三家均支持</div>
+        </div>
+      </div>
+      <div class="mp-meta" id="mpMeta">
+        <span>中心 <b id="mpCenter">—</b></span>
+        <span>坐标系 <b id="mpCs">—</b></span>
+        <span>地址 <b id="mpAddr">—</b></span>
+      </div>
+      <div class="dv-bar" id="mpDevs"><span class="dv-none">设备态势：等待上报…</span></div>
+    </section>
+
+
 
     <!-- 国网电表 -->
     <section class="panel" style="--accent:var(--cyan)">
@@ -483,11 +600,20 @@ main{display:contents}
       <div class="ali" id="tfbDetail"></div>
     </section>
 
-    <!-- 阿里云 ECS -->
+    <!-- 阿里云 · 资源与费用 -->
     <section class="panel" style="--accent:var(--blue)">
-      <h2>阿里云 ECS <span class="tag" id="aliTag">等待同步</span></h2>
-      <div class="scroll">
+      <h2>阿里云 · 资源与费用 <span class="tag" id="aliTag">等待同步</span></h2>
+      <div id="aliInst" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px"></div>
+      <div class="scroll" style="max-height:none">
         <div class="ali" id="aliyun"></div>
+      </div>
+    </section>
+
+    <!-- 火山方舟 · 模型额度 -->
+    <section class="panel" style="--accent:var(--cyan)">
+      <h2>火山方舟 · 模型额度 <span class="tag" id="volcTag">等待同步</span></h2>
+      <div class="scroll" style="max-height:none">
+        <div class="ali" id="volcModels"></div>
       </div>
     </section>
 
@@ -2070,33 +2196,135 @@ void main(){ gl_FragColor=vec4(0.72,0.84,1.0,vA*0.42); }`;
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
-/* ============ 阿里云 ECS ============ */
+/* ============ 阿里云 · 资源与费用 ============ */
 (function(){
   const A=DATA.aliyun; if(!A)return;
-  const cell=(label,val,unit,pct,color)=>`
+  const insts=(A.instances&&A.instances.length)?A.instances:[A];
+  const col=v=>v>=90?"#ff4d6d":v>=75?"#ffb347":"#22ff9c";
+  const pct=v=>v===null||v===undefined?"—":(v+"%");
+  const bar=(v,c)=>`<div class="bar"><i style="width:${Math.min(100,v||0)}%;background:linear-gradient(90deg,${c},#00e5ff)"></i></div>`;
+
+  document.getElementById("aliInst").innerHTML=insts.map(I=>{
+    const on=String(I.status||"").toLowerCase()==="running";
+    return `<div class="cell" style="padding:12px 13px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+        <div class="k" style="font-size:11px;letter-spacing:.4px">${I.region||""} · ${I.instanceName||""}</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:${on?"#22ff9c":"#ff4d6d"}">
+          <i class="runled ${on?"":"off"}"></i>${on?"运行中":"已停止"}</div>
+      </div>
+      <div style="font-size:15px;font-weight:600;margin:3px 0 4px">${I.spec||""}</div>
+      <div style="font-size:11px;opacity:.62;margin-bottom:8px">${I.chargeType||""} · ${I.publicIp||""}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11px">
+        ${[["CPU",I.cpu],["内存",I.mem],["磁盘",I.disk]].map(([k,v])=>
+          `<div><div style="opacity:.6;margin-bottom:3px">${k}</div>
+           <div style="font-weight:600;color:${v===null?"inherit":col(v)};margin-bottom:4px">${pct(v)}</div>
+           ${v===null?"":bar(v,col(v))}</div>`).join("")}
+      </div></div>`;
+  }).join("");
+
+  const C=A.cost||{}, T=A.trial||{}, F=A.traffic||{};
+  const money=v=>v===undefined||v===null?"—":((v>0&&v<0.01)?"&lt;¥0.01":"¥"+Number(v).toFixed(2));
+  const cell=(label,val,unit,color,sub)=>`
     <div class="cell">
       <div class="k">${label}</div>
       <div class="v" style="color:${color||"inherit"}">${val}<small>${unit||""}</small></div>
-      ${pct===null||pct===undefined?"":`<div class="bar"><i style="--w:${Math.min(100,pct)}%;width:${Math.min(100,pct)}%;background:linear-gradient(90deg,${color},#00e5ff)"></i></div>`}
+      ${sub?`<div style="font-size:10.5px;opacity:.55;margin-top:4px">${sub}</div>`:""}
     </div>`;
-  const col=v=>v>=90?"#ff4d6d":v>=75?"#ffb347":"#22ff9c";
-  const on=String(A.status||"").toLowerCase()==="running";
-  document.getElementById("aliyun").innerHTML=
-    cell("CPU 使用率",A.cpu,"%",A.cpu,col(A.cpu))+
-    cell("内存使用率",A.mem,"%",A.mem,col(A.mem))+
-    cell("磁盘使用率",A.disk,"%",A.disk,col(A.disk))+
-    `<div class="cell"><div class="k">实例状态</div>
-      <div class="v" style="display:flex;align-items:center;gap:9px;color:${on?"#22ff9c":"#ff4d6d"}">
-        <i class="runled ${on?"":"off"}"></i>${on?"运行中":"已停止"}</div></div>`+
-    `<div class="rows" style="grid-column:1/-1">
-      <div>规格<b>${A.spec}</b></div>
-      <div>操作系统<b>${A.os}</b></div>
-      <div>公网 IP<b>${A.publicIp}</b></div>
-      <div>区域<b>${A.region}</b></div>
+  const usedPct=T.quota?Math.min(100,(T.used/T.quota*100)):0;
+  const flowPct=(F.cn&&F.cn.limit)?Math.min(100,F.cn.used/F.cn.limit*100):0;
+
+  let html=
+    cell("本月应付（"+(C.month||"—")+"）", money(C.payable), "", "#22ff9c", (C.period||"")+" · 出账中")+
+    cell("目录总价", money(C.catalog), "", "#bfe9ff", "优惠抵扣 "+money(C.deducted))+
+    cell("试用额度剩余", (T.leftPct!==undefined?T.leftPct+"%":"—"), "", "#ffb347",
+      "已用 "+money(T.used)+" / "+(T.quota||"—")+" 元")+
+    cell("公网流量（内地）", (F.cn?F.cn.used:"—"), " GiB", "#bfe9ff",
+      F.cn?("上限 "+F.cn.limit+" GiB · 已用 "+Math.round(flowPct)+"%"):"");
+
+  if(T.quota){
+    html+=`<div class="cell" style="grid-column:1/-1">
+      <div class="k">试用额度消耗 · ${T.product||""}</div>
+      <div class="bar" style="height:8px;margin:8px 0 7px"><i style="width:${usedPct}%;background:linear-gradient(90deg,#ffb347,#00e5ff)"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;opacity:.68">
+        <span>${T.start||""} 起</span><span>到期 ${T.end||""}</span></div>
     </div>`;
-  document.getElementById("aliTag").textContent=A.region+" · 同步于 "+A.updated;
+  }
+
+  if(C.items&&C.items.length){
+    html+=`<div class="cell" style="grid-column:1/-1;padding:10px 12px">
+      <div class="k" style="margin-bottom:6px">费用分项 · 目录价 / 实付</div>
+      <table style="width:100%;border-collapse:collapse;font-size:11.5px">
+        <tr style="opacity:.45;font-size:10.5px"><th style="text-align:left;padding:2px 0">项目</th><th style="text-align:right">目录价</th><th style="text-align:right">实付</th><th style="text-align:right">说明</th></tr>
+        ${C.items.map(it=>`<tr>
+          <td style="padding:4px 0;opacity:.85">${it.name}</td>
+          <td style="padding:4px 0;text-align:right">${money(it.catalog)}</td>
+          <td style="padding:4px 0;text-align:right;color:${(it.payable||0)>0.005?"#ffb347":"#22ff9c"}">${money(it.payable)}</td>
+          <td style="padding:4px 0;text-align:right;opacity:.5;font-size:10.5px">${it.note||""}</td>
+        </tr>`).join("")}
+      </table>
+    </div>`;
+  }
+  document.getElementById("aliyun").innerHTML=html;
+
+  document.getElementById("aliTag").textContent=(A.count||insts.length)+" 台 · 同步于 "+(A.updated||"");
   const dot=document.getElementById("aliDot");
-  if(dot)dot.className="dot "+(on?"":"bad");
+  const anyOn=insts.some(I=>String(I.status||"").toLowerCase()==="running");
+  if(dot)dot.className="dot "+(anyOn?"":"bad");
+})();
+
+/* ============ 火山方舟 · 模型额度 ============ */
+(function(){
+  const V=DATA.volc; if(!V)return;
+  const money=v=>v===undefined||v===null?"—":"¥"+Number(v).toFixed(2);
+  const vcol={"字节跳动":"#00e5ff","Kimi":"#c084fc","智谱AI":"#ffb347","DeepSeek":"#22ff9c"};
+  const cell=(label,val,unit,color,sub)=>`
+    <div class="cell">
+      <div class="k">${label}</div>
+      <div class="v" style="color:${color||"inherit"}">${val}<small>${unit||""}</small></div>
+      ${sub?`<div style="font-size:10.5px;opacity:.55;margin-top:4px">${sub}</div>`:""}
+    </div>`;
+  const A=V.account||{}, C=V.cost||{};
+  const models=V.models||[];
+  const low=models.filter(m=>m.status==="已开通").sort((a,b)=>a.left-b.left)[0];
+  let html=
+    cell("可用余额", money(A.balance), "", "#22ff9c", "火山引擎账户 · 实时")+
+    cell("本月消费（"+(A.month||"—")+"）", money(C.total!==undefined?C.total:A.payable), "", "#ffb347", "大模型推理 ¥0.00")+
+    cell("已开通模型", (V.opened||0), " / "+(V.count||models.length), "#bfe9ff", "全部走免费推理额度")+
+    cell("额度最紧 · "+(low?(low.short||low.name):"—"), (low?low.leftPct+"%": "—"), "", "#ff4d6d",
+      low?("剩 "+low.left.toLocaleString()+" / "+(low.quota/10000)+" 万 tokens"):"");
+
+  html+=`<div class="cell" style="grid-column:1/-1">
+    <div class="k">免费推理额度 · 每个模型 50 万 tokens</div>
+    <div style="font-size:10.5px;opacity:.55;margin:5px 0 9px">${V.mode||""} · 用完自动暂停，不会转按量付费</div>
+    <table style="width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed">
+      <tr style="opacity:.45;font-size:10px"><th style="text-align:left;padding:2px 0;width:52%">模型 / 用途</th><th style="text-align:right;width:22%">剩余</th><th style="text-align:right;width:26%">剩余比例</th></tr>
+      ${models.map(m=>`<tr title="${m.name} · ${m.vendor}">
+        <td style="padding:2px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">
+          <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:${vcol[m.vendor]||"#8899aa"};margin-right:5px;vertical-align:1px"></span>${m.name}
+          <span style="opacity:.42;font-size:9.5px">${m.status==="未开通"?"未开通":m.role}</span></td>
+        <td style="padding:2px 0;text-align:right;font-size:10.5px;color:${m.leftPct>=90?"#22ff9c":m.leftPct>=60?"#ffb347":"#ff4d6d"}">${m.left.toLocaleString()}</td>
+        <td style="padding:2px 4px 2px 0;text-align:right"><div class="bar" style="height:4px;margin-top:0"><i style="width:${m.leftPct}%;background:linear-gradient(90deg,${m.leftPct>=90?"#22ff9c":m.leftPct>=60?"#ffb347":"#ff4d6d"},#00e5ff)"></i></div><span style="font-size:9.5px;opacity:.5">${m.leftPct}%</span></td>
+      </tr>`).join("")}
+    </table>
+  </div>`;
+
+  if(C.items&&C.items.length){
+    html+=`<div class="cell" style="grid-column:1/-1;padding:10px 12px">
+      <div class="k" style="margin-bottom:6px">本月费用分项</div>
+      <table style="width:100%;border-collapse:collapse;font-size:11.5px">
+        <tr style="opacity:.45;font-size:10.5px"><th style="text-align:left;padding:2px 0">项目</th><th style="text-align:right">实付</th><th style="text-align:right">说明</th></tr>
+        ${C.items.map(it=>`<tr>
+          <td style="padding:4px 0;opacity:.85">${it.name}</td>
+          <td style="padding:4px 0;text-align:right;color:${(it.payable||0)>0.005?"#ffb347":"#22ff9c"}">${money(it.payable)}</td>
+          <td style="padding:4px 0;text-align:right;opacity:.5;font-size:10.5px">${it.note||""}</td>
+        </tr>`).join("")}
+      </table>
+      <div style="font-size:10.5px;opacity:.5;margin-top:6px">${V.note||""}</div>
+    </div>`;
+  }
+  document.getElementById("volcModels").innerHTML=html;
+  const t=document.getElementById("volcTag");
+  t.textContent=(V.opened||0)+" 个已开通 · 同步于 "+(V.updated||"");
 })();
 
 /* ============ GitHub 源码仓库 ============ */
@@ -2382,7 +2610,9 @@ stage.addEventListener("dblclick",()=>{ targetZoom=1; targetPanX=0; targetPanY=0
   });
 
   render(); reset();
-  window.__carousel={go:go,next:next,prev:prev,panels:panels};
+  window.__carousel={go:go,next:next,prev:prev,panels:panels,
+    pause:function(){clearInterval(timer);},
+    resume:function(){reset();}};
 })();
 
 countUp();
@@ -2453,7 +2683,7 @@ boot();
       fired=true;
       if(timer){clearTimeout(timer);timer=null;}
       try{ if(navigator.vibrate) navigator.vibrate([18,40,18]); }catch(_){}
-      setTimeout(function(){ location.href='/'; },220);
+      setTimeout(function(){ location.href = (location.hostname==='localhost'||location.protocol==='file:') ? 'index.html' : '/'; },220);
     }
 
     box.addEventListener('pointerdown',function(e){
@@ -2483,5 +2713,684 @@ boot();
 })();
 </script>
 
+<div class="mp-keys" id="mpKeys">
+  <h3>地图 Key 配置</h3>
+  <p>三家都对个人开发者免费开放，实名认证即可申请。
+    高德：<a href="https://lbs.amap.com/dev/key/app" target="_blank">lbs.amap.com</a> ·
+    百度：<a href="https://lbsyun.baidu.com/apiconsole/key" target="_blank">lbsyun.baidu.com</a> ·
+    腾讯：<a href="https://lbs.qq.com/dev/console/key/manage" target="_blank">lbs.qq.com</a></p>
+  <p style="color:#8aa0ae;font-size:11.5px;line-height:1.6">Key 已内置在本应用里，此处只显示掩码（前 4 位 + 后 4 位），避免投屏或截图时外泄。要更换就把新 Key 整段粘贴覆盖。</p>
+  <label>高德 Web端(JS API) Key<input id="mpKAmap" placeholder="如 5f2c...（选 JS API 类型）"></label>
+  <label>高德安全密钥 jscode（2.0 必填，可选）<input id="mpKAmapJs" placeholder="securityJsCode"></label>
+  <label>百度浏览器端 AK<input id="mpKBmap" placeholder="百度 AK，Referer 白名单填 *"></label>
+  <label>腾讯地图 Key<input id="mpKQq" placeholder="腾讯位置服务 Key"></label>
+  <div class="row">
+    <button type="button" id="mpSave">保存并加载</button>
+    <button type="button" class="ghost" id="mpClose">取消</button>
+  </div>
+</div>
+
+<script>
+/* ===== 地图态势：高德 / 百度 / 腾讯 三引擎看板 ===== */
+(function(){
+  var LS='lcdc_map_keys_v1';
+  var $=function(id){return document.getElementById(id)};
+  /* 内置默认 Key：网页端由 /api/mapkey 下发（受 Referer 校验），APP 端由打包时注入；
+     用户在「Key 配置」里填写的始终优先 */
+  var DEF=(window.__LCDCMAP_KEYS__||{});
+  function readKeys(){ try{ return JSON.parse(localStorage.getItem(LS)||'{}')||{} }catch(e){ return {} } }
+  function mergeKeys(base,local){
+    var out={}, i, o;
+    for(o in base) out[o]=base[o];
+    for(o in local){ i=local[o]; if(i!==undefined&&i!==null&&String(i).trim()!=='') out[o]=i; }
+    return out;
+  }
+  var K=mergeKeys(DEF,readKeys());
+  /* 从服务端拉 Key（线上页面不含 Key 明文）；APP 内无此接口，静默回落到注入值 */
+  function pullKeys(){
+    return new Promise(function(res){
+      var done=false, t=setTimeout(function(){ if(!done){ done=true; res(); } },2500);
+      if(!window.fetch) { clearTimeout(t); return res(); }
+      fetch('/api/mapkey',{cache:'no-store',credentials:'omit'}).then(function(r){ return r.ok?r.json():null })
+        .then(function(j){ if(!done && j && (j.amap||j.bmap||j.qq)){ K=mergeKeys(j,readKeys()); } })
+        .catch(function(){}).then(function(){ if(!done){ done=true; clearTimeout(t); res(); } });
+    });
+  }
+  var cur='amap', map=null, ready=false, busy=false, lastW=0, ro=null;
+  var CSNAME={amap:'GCJ-02 高德',bmap:'BD-09 百度',qq:'GCJ-02 腾讯'};
+
+  function setTag(t){ var e=$('mapTag'); if(e) e.textContent=t; }
+  function setCenter(lng,lat){ var e=$('mpCenter'); if(e) e.textContent=lng.toFixed(5)+', '+lat.toFixed(5); }
+  function setAddr(a){ var e=$('mpAddr'); if(e) e.textContent=a||'—'; }
+  function showMask(t,d){
+    var m=$('mpMask'); if(!m) return;
+    m.innerHTML='<div class="mp-mask-t">'+t+'</div><div class="mp-mask-d">'+(d||'')+'</div>';
+    m.style.display='flex';
+  }
+  function hideMask(){ var m=$('mpMask'); if(m) m.style.display='none'; }
+  function fail(msg){ busy=false; showMask('地图加载失败', msg); }
+
+  function loadScript(src, cb){
+    var s=document.createElement('script');
+    s.src=src; s.async=true; s.defer=true;
+    s.onload=cb||function(){};
+    s.onerror=function(){ fail('脚本加载失败，检查网络或 Key 的域名限制'); };
+    document.head.appendChild(s);
+  }
+  function waitFor(test, cb, n){
+    n=n||0;
+    if(test()) return cb();
+    if(n>28) return fail('SDK 未就绪（Key 可能无效或域名未放行）');
+    setTimeout(function(){ waitFor(test, cb, n+1); }, 150);
+  }
+  function clearMap(){
+    try{ if(map && map.destroy) map.destroy(); }catch(e){}
+    map=null; ready=false; DEVMK=[];
+    var host=$('mpMap'); if(host){ host.innerHTML=''; host.classList.remove('mp-dark'); }
+  }
+
+  /* ---------- 高德 ---------- */
+  function initAmap(){
+    var key=(K.amap||'').trim();
+    if(!key){ setTag('高德 · 缺 Key'); showMask('高德 未配置 Key','点「Key 配置」填入 Web端(JS API) Key'); return; }
+    if(K.amapJs) window._AMapSecurityConfig={securityJsCode:K.amapJs};
+    if(window.AMap) return buildAmap();
+    setTag('高德 · 加载中'); busy=true;
+    loadScript('https://webapi.amap.com/maps?v=2.0&key='+encodeURIComponent(key)+'&plugin=AMap.Geocoder',
+      function(){ waitFor(function(){return !!window.AMap}, buildAmap); });
+  }
+  function buildAmap(){
+    try{
+      map=new AMap.Map('mpMap',{zoom:10.6,center:[117.02,36.65],viewMode:'2D',
+        mapStyle:'amap://styles/dark',resizeEnable:true,showLabel:true});
+      try{ map.setMapStyle('amap://styles/dark'); }catch(e){}
+      new AMap.Marker({position:[117.02,36.65],title:'济南'}).setMap(map);
+      var h0=$('mpMap'); if(h0) h0.classList.add('mp-dark');
+      map.on('click',function(e){
+        var lng=e.lnglat.getLng(), lat=e.lnglat.getLat();
+        setCenter(lng,lat); geoAmap(lng,lat);
+      });
+      hideMask(); busy=false; ready=true; lastW=($('mpMap')||{}).offsetWidth||0;
+      setTag('高德 · 在线'); setCenter(117.02,36.65); applyDevices();
+      var c=$('mpCs'); if(c) c.textContent=CSNAME.amap;
+      geoAmap(117.02,36.65);
+    }catch(err){ fail('高德初始化失败：'+err.message); }
+  }
+  function geoAmap(lng,lat){
+    try{
+      new AMap.Geocoder().getAddress([lng,lat],function(st,r){
+        if(st==='complete' && r && r.regeocode) setAddr(r.regeocode.formattedAddress);
+      });
+    }catch(e){ setAddr('（逆地理不可用）'); }
+  }
+
+  /* ---------- 百度 ---------- */
+  function initBmap(){
+    var key=(K.bmap||'').trim();
+    if(!key){ setTag('百度 · 缺 AK'); showMask('百度 未配置 AK','百度控制台建「浏览器端」应用，Referer 白名单填 *'); return; }
+    if(window.BMap && BMap.Map) return buildBmap();
+    setTag('百度 · 加载中'); busy=true;
+    window.__bmapReady=function(){ waitFor(function(){return !!(window.BMap&&BMap.Map)}, buildBmap); };
+    loadScript('https://api.map.baidu.com/api?v=3.0&ak='+encodeURIComponent(key)+'&callback=__bmapReady');
+  }
+  function buildBmap(){
+    try{
+      map=new BMap.Map('mpMap',{enableMapClick:false});
+      map.centerAndZoom(new BMap.Point(117.02,36.65),11);
+      map.enableScrollWheelZoom(true);
+      /* 个性化暗色（customimage）需要额外权限，个人 AK 会 503，改用滤镜 */
+      var hb=$('mpMap'); if(hb) hb.classList.add('mp-dark');
+      map.addOverlay(new BMap.Marker(new BMap.Point(117.02,36.65)));
+      map.addEventListener('click',function(e){
+        setCenter(e.point.lng,e.point.lat); geoBmap(e.point);
+      });
+      hideMask(); busy=false; ready=true; lastW=($('mpMap')||{}).offsetWidth||0;
+      setTag('百度 · 在线'); setCenter(117.02,36.65); applyDevices();
+      var c=$('mpCs'); if(c) c.textContent=CSNAME.bmap;
+      geoBmap(new BMap.Point(117.02,36.65));
+    }catch(err){ fail('百度初始化失败：'+err.message); }
+  }
+  function geoBmap(pt){
+    try{
+      new BMap.Geocoder().getLocation(pt,function(rs){
+        setAddr(rs && rs.address ? (rs.address + (rs.surroundingPois&&rs.surroundingPois[0]?(' · '+rs.surroundingPois[0].title):'')) : '—');
+      });
+    }catch(e){ setAddr('（逆地理不可用）'); }
+  }
+
+  /* ---------- 腾讯 ---------- */
+  function initQq(){
+    var key=(K.qq||'').trim();
+    if(!key){ setTag('腾讯 · 缺 Key'); showMask('腾讯 未配置 Key','腾讯位置服务控制台建 Key，基础功能免费'); return; }
+    if(window.qq && qq.maps) return buildQq();
+    setTag('腾讯 · 加载中'); busy=true;
+    window.__qqReady=function(){ waitFor(function(){return !!(window.qq&&qq.maps)}, buildQq); };
+    loadScript('https://map.qq.com/api/js?v=2.exp&key='+encodeURIComponent(key)+'&callback=__qqReady');
+  }
+  function buildQq(){
+    try{
+      var host=$('mpMap'); host.classList.add('mp-dark');
+      map=new qq.maps.Map(host,{center:new qq.maps.LatLng(36.65,117.02),zoom:11,
+        disableDefaultUI:true,mapTypeId:qq.maps.MapTypeId.ROADMAP});
+      new qq.maps.Marker({position:new qq.maps.LatLng(36.65,117.02),map:map});
+      qq.maps.event.addListener(map,'click',function(e){
+        setCenter(e.latLng.getLng(),e.latLng.getLat()); setAddr('（腾讯逆地理需服务端 Key）');
+      });
+      hideMask(); busy=false; ready=true; lastW=host.offsetWidth||0;
+      setTag('腾讯 · 在线'); setCenter(117.02,36.65); applyDevices();
+      var c=$('mpCs'); if(c) c.textContent=CSNAME.qq;
+      setAddr('—');
+    }catch(err){ fail('腾讯初始化失败：'+err.message); }
+  }
+
+  /* ---------- 设备态势：APP / 网页上报自己，位置取 CF 边缘城市级坐标 ---------- */
+  var DEVICES=[], DEVMK=[];
+  var DEV_ID=(function(){
+    var k='lcdc_dev_id_v1';
+    try{ var v=localStorage.getItem(k); if(!v){ v='d'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4); localStorage.setItem(k,v); } return v; }catch(e){ return 'tmp'+Math.random().toString(36).slice(2,8); }
+  })();
+  function devAlias(){ try{ return localStorage.getItem('lcdc_dev_alias_v1')||'' }catch(e){ return '' } }
+  function uaModel(){
+    var ua=navigator.userAgent||'';
+    var m=ua.match(/Android\s+[\d.]+;\s*(?:[a-z]{2}-[a-z]{2};?\s*)?([^;)]+?)\s+Build/);
+    if(m) return m[1].trim();
+    if(/iPad/.test(ua)) return 'iPad';
+    if(/iPhone/.test(ua)) return 'iPhone';
+    if(/Windows NT/.test(ua)) return 'Windows PC';
+    if(/Macintosh/.test(ua)) return 'Mac';
+    if(/Linux/.test(ua)) return 'Linux 设备';
+    return '未知设备';
+  }
+  function osName(){
+    var ua=navigator.userAgent||'';
+    var a=ua.match(/Android\s+([\d.]+)/); if(a) return 'Android '+a[1];
+    var i=ua.match(/iPhone OS ([\d_]+)/)||ua.match(/iPad; CPU OS ([\d_]+)/); if(i) return 'iOS '+String(i[1]).replace(/_/g,'.');
+    if(/Windows NT 10/.test(ua)) return 'Windows 10/11';
+    var mc=ua.match(/Mac OS X ([\d_]+)/); if(mc) return 'macOS '+String(mc[1]).replace(/_/g,'.');
+    return navigator.platform||'';
+  }
+  /* 坐标系转换：GPS 是 WGS84，高德/腾讯用 GCJ-02，百度用 BD-09，不转会有几百米偏移 */
+  var _A=6378245.0, _EE=0.00669342162296594323;
+  function _out(lat,lng){ return !(lng>73.66&&lng<135.05&&lat>3.86&&lat<53.55); }
+  function _tLat(x,y){ var r=-100+2*x+3*y+0.2*y*y+0.1*x*y+0.2*Math.sqrt(Math.abs(x));
+    r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;
+    r+=(20*Math.sin(y*Math.PI)+40*Math.sin(y/3*Math.PI))*2/3;
+    r+=(160*Math.sin(y/12*Math.PI)+320*Math.sin(y*Math.PI/30))*2/3; return r; }
+  function _tLng(x,y){ var r=300+x+2*y+0.1*x*x+0.1*x*y+0.1*Math.sqrt(Math.abs(x));
+    r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;
+    r+=(20*Math.sin(x*Math.PI)+40*Math.sin(x/3*Math.PI))*2/3;
+    r+=(150*Math.sin(x/12*Math.PI)+300*Math.sin(x/30*Math.PI))*2/3; return r; }
+  function wgs2gcj(lat,lng){
+    if(_out(lat,lng)) return {lat:lat,lng:lng};
+    var dLat=_tLat(lng-105,lat-35), dLng=_tLng(lng-105,lat-35);
+    var rad=lat/180*Math.PI, m=Math.sin(rad); m=1-_EE*m*m; var sq=Math.sqrt(m);
+    dLat=(dLat*180)/((_A*(1-_EE))/(m*sq)*Math.PI);
+    dLng=(dLng*180)/(_A/sq*Math.cos(rad)*Math.PI);
+    return {lat:lat+dLat,lng:lng+dLng};
+  }
+  function gcj2bd(lat,lng){
+    var x=lng,y=lat,z=Math.sqrt(x*x+y*y)+0.00002*Math.sin(y*Math.PI*3000/180);
+    var t=Math.atan2(y,x)+0.000003*Math.cos(x*Math.PI*3000/180);
+    return {lat:z*Math.sin(t)+0.006,lng:z*Math.cos(t)+0.003};
+  }
+  function toEngine(lat,lng){
+    if(cur==='bmap'){ var g=wgs2gcj(lat,lng); return gcj2bd(g.lat,g.lng); }
+    return wgs2gcj(lat,lng);
+  }
+
+  /* 精确定位：APP 内走原生插件（高精度 GPS），网页走浏览器定位；拒绝授权时静默回落城市级 */
+  var GEO_CACHE=null, GEO_TS=0;
+  function getGeo(){
+    return new Promise(function(res){
+      if(GEO_CACHE && Date.now()-GEO_TS<90000) return res(GEO_CACHE);
+      var done=false, to=setTimeout(function(){ if(!done){done=true;res(null);} },14000);
+      function ok(g){ if(done) return; done=true; clearTimeout(to); GEO_CACHE=g; GEO_TS=Date.now(); res(g); }
+      function bad(){ if(done) return; done=true; clearTimeout(to); res(null); }
+      var Cap=window.Capacitor, G=Cap&&Cap.Plugins&&Cap.Plugins.Geolocation;
+      if(G){
+        var p=(G.requestPermissions?G.requestPermissions():Promise.resolve({location:'granted'}));
+        p.then(function(st){
+          if(st&&st.location&&st.location!=='granted'&&st.location!=='limited') return bad();
+          return G.getCurrentPosition({enableHighAccuracy:true,timeout:12000,maximumAge:0});
+        }).then(function(pos){
+          if(pos&&pos.coords) ok({lat:pos.coords.latitude,lng:pos.coords.longitude,acc:pos.coords.accuracy});
+          else bad();
+        }).catch(bad);
+      } else if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(
+          function(p){ ok({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}); },
+          function(){ bad(); },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+      } else bad();
+    });
+  }
+
+  function reportSelf(){
+    if(!window.fetch) return;
+    var body={id:DEV_ID,alias:devAlias(),model:uaModel(),os:osName(),brand:'',
+      screen:(screen.width+'x'+screen.height),
+      ua:(navigator.userAgent||'').slice(0,150),
+      tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),
+      net:(navigator.connection&&navigator.connection.effectiveType)||'',
+      source:(window.Capacitor?'app':'web')};
+    function send(bat){
+      if(bat!=null) body.battery=bat;
+      getGeo().then(function(g){
+        if(g){ body.lat=g.lat; body.lng=g.lng; body.acc=g.acc?Math.round(g.acc):0; }
+        fetch('https://lcdc.pages.dev/api/device',{method:'POST',headers:{'content-type':'application/json'},
+          body:JSON.stringify(body),cache:'no-store'}).catch(function(){});
+      });
+    }
+    if(navigator.getBattery){ navigator.getBattery().then(function(b){ send(Math.round(b.level*100)); }).catch(function(){ send(); }); }
+    else send();
+  }
+  function ago(ts){
+    var s=Math.floor((Date.now()-(ts||0))/1000);
+    if(s<60) return '刚刚'; if(s<3600) return Math.floor(s/60)+'分钟前';
+    if(s<86400) return Math.floor(s/3600)+'小时前'; return Math.floor(s/86400)+'天前';
+  }
+  function renderDev(){
+    var box=$('mpDevs'); if(!box) return;
+    if(!DEVICES.length){ box.innerHTML='<span class="dv-none">设备态势：等待上报…</span>'; return; }
+    box.innerHTML=DEVICES.map(function(d){
+      var on=(Date.now()-(d.ts||0))<15*60*1000;
+      var nm=d.alias||d.model||'设备';
+      var geoTag=(d.geo==='gps'?('GPS'+(d.acc?' ±'+Math.round(d.acc)+'m':'')):(d.city||'城市'));
+      var tip=[d.os,geoTag,(d.battery!=null?d.battery+'%':'')].filter(Boolean).join(' · ')+' ｜ '+ago(d.ts);
+      return '<span class="dv-chip'+(on?' on':'')+'" data-id="'+d.id+'" title="'+tip+'"><i class="dv-dot'+(on?'':' off')+'"></i>'+nm+'<em>'+ago(d.ts)+'</em></span>';
+    }).join('');
+    box.querySelectorAll('.dv-chip').forEach(function(c){
+      c.addEventListener('dblclick',function(ev){
+        ev.stopPropagation();
+        var d=null; DEVICES.forEach(function(x){ if(x.id===c.dataset.id) d=x; });
+        if(!d) return;
+        if(d.id!==DEV_ID){ alert('只能在这台设备自己的页面上改名'); return; }
+        var n=prompt('给这台设备起个名字（例：我的手机 / 家里平板）', d.alias||'');
+        if(n!==null&&n.trim()){ try{ localStorage.setItem('lcdc_dev_alias_v1', n.trim().slice(0,20)); }catch(e){} reportSelf(); setTimeout(pullDevices,1200); }
+      });
+      c.addEventListener('click',function(){
+        var d=null; DEVICES.forEach(function(x){ if(x.id===c.dataset.id) d=x; });
+        if(!d||d.lng==null) return;
+        selectedId=d.id; drawTrack(d.id);
+        try{
+          if(cur==='amap'&&map){ map.setZoomAndCenter?map.setZoomAndCenter(14,[d.lng,d.lat]):map.setCenter([d.lng,d.lat]); }
+          else if(cur==='bmap'&&map){ map.centerAndZoom(new BMap.Point(d.lng,d.lat),14); }
+          else if(map){ map.setCenter(new qq.maps.LatLng(d.lat,d.lng),14); }
+        }catch(e){}
+        setCenter(d.lng,d.lat);
+        if(cur==='amap') geoAmap(d.lng,d.lat); else if(cur==='bmap') geoBmap(new BMap.Point(d.lng,d.lat));
+      });
+    });
+  }
+  function clearDevMk(){
+    DEVMK.forEach(function(m){ try{ if(m.setMap) m.setMap(null); else if(map&&map.removeOverlay) map.removeOverlay(m); }catch(e){} });
+    DEVMK=[];
+  }
+  function applyDevices(){
+    if(!ready||!map) return;
+    clearDevMk();
+    DEVICES.forEach(function(d){
+      if(d.lng==null||d.lat==null) return;
+      var nm=d.alias||d.model||'设备';
+      var c=toEngine(d.lat,d.lng);
+      try{
+        if(cur==='amap'){ var a=new AMap.Marker({position:[c.lng,c.lat],title:nm}); a.setMap(map); DEVMK.push(a); }
+        else if(cur==='bmap'){ var b=new BMap.Marker(new BMap.Point(c.lng,c.lat)); map.addOverlay(b); DEVMK.push(b); }
+        else { var q=new qq.maps.Marker({position:new qq.maps.LatLng(c.lat,c.lng),map:map}); DEVMK.push(q); }
+      }catch(e){}
+    });
+    drawTrack(selectedId||DEV_ID);
+  }
+
+  /* ---------- 当日轨迹线 ---------- */
+  var TRACK=null, selectedId=null;
+  function clearTrack(){
+    try{
+      if(TRACK){ if(TRACK.setMap) TRACK.setMap(null); else if(map&&map.removeOverlay) map.removeOverlay(TRACK); }
+    }catch(e){}
+    TRACK=null;
+  }
+  var RAWTRACK=[], replayTs=0;
+  function drawTrack(id, date){
+    if(!id||!ready||!map) return;
+    clearTrack();
+    var u='https://lcdc.pages.dev/api/track?id='+encodeURIComponent(id)+(date?'&date='+encodeURIComponent(date):'');
+    fetch(u,{cache:'no-store'})
+      .then(function(r){ return r.ok?r.json():null })
+      .then(function(j){
+        RAWTRACK=(j&&j.points)?j.points.slice():[];
+        replayTs=0;
+        repaintTrack();
+      }).catch(function(){ RAWTRACK=[]; });
+  }
+  function filteredTrack(){
+    if(!replayTs) return RAWTRACK;
+    var out=[]; RAWTRACK.forEach(function(p){ if(!p.t||p.t<=replayTs) out.push(p); }); return out;
+  }
+  function repaintTrack(){
+    if(!ready||!map) return;
+    clearTrack();
+    var pts=[]; filteredTrack().forEach(function(p){ var c=toEngine(p.lat,p.lng); pts.push(c); });
+    if(pts.length<2) return;
+    try{
+      if(cur==='amap'){
+        TRACK=new AMap.Polyline({path:pts.map(function(c){return [c.lng,c.lat]}),strokeColor:'#4ade80',strokeWeight:3,strokeOpacity:.9,showDir:true});
+        TRACK.setMap(map);
+      } else if(cur==='bmap'){
+        TRACK=new BMap.Polyline(pts.map(function(c){return new BMap.Point(c.lng,c.lat)}),{strokeColor:'#4ade80',strokeWeight:3,strokeOpacity:.9});
+        map.addOverlay(TRACK);
+      } else {
+        TRACK=new qq.maps.Polyline({path:pts.map(function(c){return new qq.maps.LatLng(c.lat,c.lng)}),strokeColor:'#4ade80',strokeWeight:3,map:map});
+      }
+    }catch(e){}
+  }
+  function pullDevices(){
+    if(!window.fetch) return;
+    fetch('https://lcdc.pages.dev/api/device',{cache:'no-store'})
+      .then(function(r){ return r.ok?r.json():null })
+      .then(function(j){ if(j&&j.devices){ DEVICES=j.devices; renderDev(); applyDevices(); } })
+      .catch(function(){});
+  }
+
+  function start(){
+    clearMap();
+    if(cur==='amap') initAmap();
+    else if(cur==='bmap') initBmap();
+    else initQq();
+  }
+
+  /* Key 弹层 */
+  var KEYREAL={};
+  function maskKey(v){
+    if(!v) return ''; v=String(v);
+    return v.length<=10 ? (v.slice(0,2)+'••••') : (v.slice(0,4)+'••••••••'+v.slice(-4));
+  }
+  function fillMask(id,f){
+    var e=$(id); if(!e) return;
+    e.value=KEYREAL[f]?maskKey(KEYREAL[f]):''; e.dataset.mask='1';
+    if(!e.dataset.wired){
+      e.dataset.wired='1';
+      e.addEventListener('input',function(){ e.dataset.mask='0'; });
+    }
+  }
+  function readVal(id,f){
+    var e=$(id); if(!e) return KEYREAL[f]||'';
+    return e.dataset.mask==='1' ? (KEYREAL[f]||'') : e.value.trim();
+  }
+  function openKeys(){
+    var d=$('mpKeys'); if(!d) return;
+    KEYREAL={amap:K.amap||'',amapJs:K.amapJs||'',bmap:K.bmap||'',qq:K.qq||''};
+    fillMask('mpKAmap','amap'); fillMask('mpKAmapJs','amapJs');
+    fillMask('mpKBmap','bmap'); fillMask('mpKQq','qq');
+    d.classList.add('on');
+  }
+  function closeKeys(){ var d=$('mpKeys'); if(d) d.classList.remove('on'); }
+
+  function wire(){
+    document.querySelectorAll('.mp-tab[data-e]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(b.dataset.e===cur && ready) return;
+        document.querySelectorAll('.mp-tab[data-e]').forEach(function(x){x.classList.remove('on')});
+        b.classList.add('on'); cur=b.dataset.e; setAddr('—'); start();
+      });
+    });
+    var cfg=$('mpCfg'); if(cfg) cfg.addEventListener('click',openKeys);
+    var sv=$('mpSave'); if(sv) sv.addEventListener('click',function(){
+      var inp={amap:readVal('mpKAmap','amap'),amapJs:readVal('mpKAmapJs','amapJs'),
+               bmap:readVal('mpKBmap','bmap'),qq:readVal('mpKQq','qq')};
+      var next={},o; for(o in inp) next[o]=inp[o]!==''?inp[o]:(DEF[o]||'');
+      K=next;
+      try{ localStorage.setItem(LS,JSON.stringify(K)) }catch(e){}
+      closeKeys(); start();
+    });
+    var cl=$('mpClose'); if(cl) cl.addEventListener('click',closeKeys);
+
+    /* 轮播把面板搬进搬出，容器宽度变化后重建地图 */
+    var host=$('mpMap');
+    if(host && window.ResizeObserver){
+      ro=new ResizeObserver(function(){
+        var w=host.offsetWidth;
+        if(w>60 && Math.abs(w-lastW)>24){ lastW=w; if(ready){ clearMap(); setTimeout(start,60); } }
+      });
+      ro.observe(host);
+    }
+    reportSelf(); pullDevices();
+    setInterval(function(){ reportSelf(); pullDevices(); }, 60000);
+  }
+
+  /* 供「第三屏」调用：聚焦、机房标注、按日期/时刻画轨迹 */
+  function focusOn(lng,lat,z){
+    try{
+      if(cur==='amap'&&map){ map.setZoomAndCenter?map.setZoomAndCenter(z,[lng,lat]):map.setCenter([lng,lat]); }
+      else if(cur==='bmap'&&map){ map.centerAndZoom(new BMap.Point(lng,lat),z); }
+      else if(map){ map.setCenter(new qq.maps.LatLng(lat,lng),z); }
+    }catch(e){}
+    setCenter(lng,lat);
+    if(cur==='amap') geoAmap(lng,lat); else if(cur==='bmap') geoBmap(new BMap.Point(lng,lat));
+  }
+  var FACMK=[];
+  function markFacilities(list){
+    FACMK.forEach(function(m){ try{ if(m.setMap) m.setMap(null); else if(map&&map.removeOverlay) map.removeOverlay(m); }catch(e){} });
+    FACMK=[];
+    if(!ready||!map||!list||!list.length) return;
+    list.forEach(function(f){
+      var c=toEngine(f.lat,f.lng);
+      try{
+        if(cur==='amap'){ var a=new AMap.Marker({position:[c.lng,c.lat],title:f.name}); a.setMap(map); FACMK.push(a); }
+        else if(cur==='bmap'){ var b=new BMap.Marker(new BMap.Point(c.lng,c.lat)); map.addOverlay(b); FACMK.push(b); }
+        else { var q=new qq.maps.Marker({position:new qq.maps.LatLng(c.lat,c.lng),map:map}); FACMK.push(q); }
+      }catch(e){}
+    });
+  }
+  window.__lcdcMap={
+    get ready(){ return ready; },
+    get cur(){ return cur; },
+    get map(){ return map; },
+    focus:focusOn,
+    markFacilities:markFacilities,
+    drawTrack:function(id,date){ selectedId=id; drawTrack(id,date); },
+    replayAt:function(ts){ replayTs=ts||0; repaintTrack(); },
+    trackInfo:function(){
+      return {count:RAWTRACK.length,
+        first:RAWTRACK.length?RAWTRACK[0].t:0,
+        last:RAWTRACK.length?RAWTRACK[RAWTRACK.length-1].t:0};
+    }
+  };
+
+  var tries=0;
+  var t=setInterval(function(){
+    var p=$('mapPanel'), host=$('mpMap');
+    if(!p || !host){ if(++tries>40) clearInterval(t); return; }
+    if(!p.closest('#panelPool') && host.offsetWidth>60 && !ready && !busy){ clearInterval(t); wire(); pullKeys().then(start); return; }
+    if(++tries>200) clearInterval(t);
+  },300);
+})();
+
+</script>
+<script>
+/* ============ 第三屏：地图全屏（点地图面板标题或「⛶ 全屏」进入） ============ */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var FAC=[{name:"北京 · 阿里云 ECS 2C8G / 100Mbps",lat:39.987,lng:116.30}];
+  var opened=false, opParent=null, opNext=null, panelIdx=-1, selId=null, playing=false, playTimer=null;
+  var TODAY=(function(){ var d=new Date(Date.now()+8*3600e3); return d.toISOString().slice(0,10); })();
+
+  function pad2(n){ return n<10?("0"+n):(""+n); }
+  function bjClock(ts){
+    var d=new Date((ts||0)+8*3600e3);
+    return pad2(d.getUTCHours())+":"+pad2(d.getUTCMinutes());
+  }
+  function ago(ts){
+    var s2=Math.floor((Date.now()-(ts||0))/1000);
+    if(s2<60) return "刚刚"; if(s2<3600) return Math.floor(s2/60)+"分钟前";
+    if(s2<86400) return Math.floor(s2/3600)+"小时前"; return Math.floor(s2/86400)+"天前";
+  }
+
+  function build(){
+    if($("mapFull")) return;
+    var el=document.createElement("div"); el.id="mapFull"; el.className="mf";
+    el.innerHTML=
+      '<div class="mf-head">'+
+        '<button class="mf-back" id="mfBack">← 返回大屏</button>'+
+        '<div class="mf-title">地图态势 · 全屏</div><span class="mf-cnt" id="mfCnt"></span>'+
+        '<div class="mf-date"><span>日期</span><input type="date" id="mfDate"></div>'+
+      '</div>'+
+      '<div class="mf-body">'+
+        '<aside class="mf-dev"><div class="mf-dev-t">在线设备</div><div id="mfDevList"></div></aside>'+
+        '<div class="mf-stage" id="mfStage"></div>'+
+      '</div>'+
+      '<div class="mf-time">'+
+        '<button class="mf-play" id="mfPlay">▶ 回放</button>'+
+        '<input type="range" class="mf-range" id="mfRange" min="0" max="1000" value="1000">'+
+        '<span class="mf-clock" id="mfClock">全天</span>'+
+        '<span class="mf-tip" id="mfTip">轨迹点按分钟聚合，停留自动合并</span>'+
+      '</div>';
+    document.body.appendChild(el);
+    $("mfDate").value=TODAY;
+    $("mfBack").onclick=closeFull;
+    $("mfDate").onchange=function(){ loadTrack(selId, this.value); };
+    $("mfRange").oninput=seek;
+    $("mfPlay").onclick=togglePlay;
+  }
+
+  function loadTrack(id, date){
+    if(!id || !window.__lcdcMap) return;
+    window.__lcdcMap.drawTrack(id, date);
+    $("mfRange").value="1000";
+    $("mfClock").textContent="全天";
+    stopPlay();
+    setTimeout(sync,900);
+  }
+  function sync(){
+    if(!window.__lcdcMap) return;
+    var info=window.__lcdcMap.trackInfo();
+    var tip=$("mfTip");
+    if(info.count<2){ if(tip) tip.textContent="当天没有轨迹点（设备未上报或未移动）"; return; }
+    if(tip) tip.textContent="当天 "+info.count+" 个点 · 最早 "+bjClock(info.first)+" 最晚 "+bjClock(info.last);
+  }
+  function seek(){
+    var v=Number($("mfRange").value);
+    if(!window.__lcdcMap) return;
+    var info=window.__lcdcMap.trackInfo();
+    if(info.count<2) return;
+    if(v>=1000){ window.__lcdcMap.replayAt(0); $("mfClock").textContent="全天"; return; }
+    var ts=info.first+(info.last-info.first)*v/1000;
+    window.__lcdcMap.replayAt(ts);
+    $("mfClock").textContent=ts?bjClock(ts):"全天";
+  }
+  function togglePlay(){ playing? stopPlay() : startPlay(); }
+  function startPlay(){
+    var info=window.__lcdcMap?window.__lcdcMap.trackInfo():null;
+    if(!info||info.count<2) return;
+    playing=true; $("mfPlay").classList.add("on"); $("mfPlay").textContent="⏸ 暂停";
+    $("mfRange").value="0";
+    playTimer=setInterval(function(){
+      var v=Number($("mfRange").value)+3;
+      if(v>=1000){ $("mfRange").value="1000"; seek(); stopPlay(); return; }
+      $("mfRange").value=String(v); seek();
+    },50);
+  }
+  function stopPlay(){
+    playing=false;
+    if(playTimer){ clearInterval(playTimer); playTimer=null; }
+    var b=$("mfPlay"); if(b){ b.classList.remove("on"); b.textContent="▶ 回放"; }
+  }
+
+  function renderDev(j){
+    var box=$("mfDevList"); if(!box) return;
+    var ds=(j&&j.devices)||[];
+    if(!ds.length){ box.innerHTML='<div class="mf-dev-s">等待设备上报…</div>'; return; }
+    var onN=0; ds.forEach(function(d){ if((Date.now()-(d.ts||0))<15*60*1000) onN++; });
+    var cntEl=$("mfCnt"); if(cntEl) cntEl.textContent=onN+" / "+ds.length+" 在线";
+    box.innerHTML=ds.map(function(d){
+      var on=(Date.now()-(d.ts||0))<15*60*1000;
+      var nm=d.alias||d.model||"设备";
+      var geoT=(d.geo==="gps"?"GPS"+(d.acc?" ±"+Math.round(d.acc)+"m":""):(d.city||"城市"));
+      var sub=[d.os,geoT,(d.battery!=null?d.battery+"%":""),ago(d.ts)].filter(Boolean).join(" · ");
+      return '<div class="mf-dev-i'+(d.id===selId?" on":"")+'" data-id="'+d.id+'">'+
+        '<div class="mf-dev-n"><i class="mf-dot'+(on?"":" off")+'"></i><span class="nm">'+nm+'</span></div>'+
+        '<div class="mf-dev-s">'+sub+'</div></div>';
+    }).join("");
+    box.querySelectorAll(".mf-dev-i").forEach(function(c){
+      c.onclick=function(){
+        var id=c.dataset.id, d=null;
+        ((j&&j.devices)||[]).forEach(function(x){ if(x.id===id) d=x; });
+        if(!d){ return; }
+        selId=id;
+        box.querySelectorAll(".mf-dev-i").forEach(function(x){ x.classList.toggle("on", x.dataset.id===id); });
+        if(d.lng!=null&&d.lat!=null&&window.__lcdcMap) window.__lcdcMap.focus(d.lng,d.lat,15);
+        loadTrack(id, $("mfDate").value);
+      };
+    });
+  }
+  function pullDev(){
+    if(!window.fetch) return;
+    fetch("https://lcdc.pages.dev/api/device",{cache:"no-store"})
+      .then(function(r){ return r.ok?r.json():null })
+      .then(function(j){ renderDev(j); })
+      .catch(function(){});
+  }
+
+  function openFull(){
+    build();
+    var p=$("mapPanel"), st=$("mfStage");
+    if(!p||!st) return;
+    if(opened) return;
+    opParent=p.parentNode; opNext=p.nextSibling;
+    try{ if(window.__carousel){
+      var arr=window.__carousel.panels||[];
+      panelIdx=arr.indexOf(p);
+      if(panelIdx>=0) arr.splice(panelIdx,1);
+      if(window.__carousel.pause) window.__carousel.pause();
+    } }catch(e){}
+    st.appendChild(p);
+    $("mapFull").classList.add("on");
+    document.documentElement.style.overflow="hidden";
+    opened=true;
+    if(!selId){
+      // 默认选在线且最新的那台
+      try{
+        var first=document.querySelector("#mfDevList .mf-dev-i")||document.querySelector("#mpDevs .dv-chip");
+        if(first){ first.click&&first.click(); }
+      }catch(e){}
+    }
+    pullDev();
+    setTimeout(function(){
+      if(window.__lcdcMap&&window.__lcdcMap.markFacilities) window.__lcdcMap.markFacilities(FAC);
+    },1000);
+  }
+  function closeFull(){
+    if(!opened) return;
+    stopPlay();
+    var p=$("mapPanel"), el=$("mapFull");
+    if(p){
+      try{
+        if(window.__lcdcMap&&window.__lcdcMap.markFacilities) window.__lcdcMap.markFacilities([]);
+      }catch(e){}
+      if(opParent&&opParent.isConnected){ opParent.insertBefore(p, opNext); }
+      else { var pool=$("panelPool"); if(pool) pool.appendChild(p); }
+    }
+    if(el) el.classList.remove("on");
+    document.documentElement.style.overflow="";
+    opened=false;
+    try{
+      if(window.__carousel){
+        var arr=window.__carousel.panels||[];
+        if(panelIdx>=0&&arr.indexOf(p)<0) arr.splice(Math.min(panelIdx,arr.length),0,p);
+        if(window.__carousel.resume) window.__carousel.resume();
+      }
+    }catch(e){}
+  }
+
+  /* 入口：⛶ 按钮 / 面板标题 */
+  document.addEventListener("click",function(e){
+    var t=e.target;
+    if(!t) return;
+    if(t.id==="mpFull"){ e.preventDefault(); e.stopPropagation(); openFull(); return; }
+    var h2=t.closest&&t.closest("#mapPanel h2");
+    if(h2){ openFull(); }
+  },true);
+  addEventListener("keydown",function(e){ if(e.key==="Escape"&&opened) closeFull(); });
+})();
+</script>
 </body>
 </html>
