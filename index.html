@@ -2965,9 +2965,82 @@ requestAnimationFrame(frame);
   function isFav(it){ if (!it) return false; var k = favKey(it); for (var i = 0; i < favs.length; i++) if (favKey(favs[i]) === k) return true; return false; }
   function favPick(it){ return { hash: it.hash, name: it.name, singer: it.singer, album: it.album || '', cover: it.cover || '',
     duration: it.duration, albumId: it.albumId, hashes: it.hashes || {}, qualitys: it.qualitys || [] }; }
-  function favAdd(it){ if (!it || isFav(it)) return; favs.unshift(favPick(it)); favSave(); }
-  function favDel(it){ var k = favKey(it); favs = favs.filter(function(f){ return favKey(f) !== k; }); favSave(); }
+  /* —— 收藏本地缓存：收藏即把音源下到设备，播放优先走本地，取消收藏即删 —— */
+  var LMC = (function(){
+    var dbp = null;
+    function open(){
+      if (dbp) return dbp;
+      dbp = new Promise(function(res, rej){
+        var r = indexedDB.open('lm_cache_v1', 1);
+        r.onupgradeneeded = function(){
+          if (!r.result.objectStoreNames.contains('songs')) r.result.createObjectStore('songs', { keyPath: 'k' });
+        };
+        r.onsuccess = function(){ res(r.result); };
+        r.onerror = function(){ rej(r.error || new Error('idb')); };
+      });
+      return dbp;
+    }
+    function store(mode){ return open().then(function(d){ return d.transaction('songs', mode).objectStore('songs'); }); }
+    function wrap(req){ return new Promise(function(res, rej){ req.onsuccess = function(){ res(req.result); }; req.onerror = function(){ rej(req.error); }; }); }
+    return {
+      get: function(k){ return store('readonly').then(function(st){ return wrap(st.get(k)); }).then(function(v){ return (v && v.blob) ? v.blob : null; }); },
+      put: function(k, blob, meta){ return store('readwrite').then(function(st){ return wrap(st.put(Object.assign({ k: k, blob: blob, ts: Date.now() }, meta || {}))); }); },
+      del: function(k){ return store('readwrite').then(function(st){ return wrap(st.delete(k)); }); },
+      keys: function(){ return store('readonly').then(function(st){ return wrap(st.getAllKeys()); }); },
+      info: function(){ return store('readonly').then(function(st){ return wrap(st.getAll()); }).then(function(a){
+        var n = 0, b = 0; (a || []).forEach(function(x){ n++; b += (x.blob && x.blob.size) || 0; });
+        return { n: n, bytes: b };
+      }); }
+    };
+  })();
+  var cacheTagTimer = 0;
+  function cacheTag(txt){
+    if (!srcEl) return;
+    srcEl.textContent = txt;
+    clearTimeout(cacheTagTimer);
+    cacheTagTimer = setTimeout(function(){ if (playingItem) srcEl.textContent = srcEl.dataset.src || srcEl.textContent; }, 4000);
+  }
+  /* 取一条可下载的音源：优先直连 CDN，跨域失败再走 /stream 代理 */
+  function audioBlobOf(it){
+    return api('/url', { hash: it.hash, hq: it.hashes['320k'] || '', sq: it.hashes['flac'] || '', albumId: it.albumId, quality: quality })
+      .then(function(j){
+        if (!j || !j.url) throw new Error('取链失败');
+        if (/m3u8|mpegurl|playlist/i.test(j.url)) throw new Error('playlist');
+        var viaProxy = function(){
+          return fetch(API + '/stream?u=' + encodeURIComponent(j.url) + '&dl=' + Date.now(), { cache: 'no-store' })
+            .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); });
+        };
+        // https 页面拉 http 音源会被混合内容拦掉，直接走代理，省一次失败
+        if (location.protocol === 'https:' && /^http:\/\//i.test(j.url)) return viaProxy();
+        return fetch(j.url, { cache: 'no-store' })
+          .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
+          .catch(viaProxy);
+      })
+      .then(function(b){
+        if (!b || b.size < 50000) throw new Error('文件过小');
+        if (/text|json|html|mpegurl/i.test(b.type || '')) throw new Error('不是音频');
+        return b;
+      });
+  }
+  function cacheSong(it){
+    if (!it || !it.hash) return;
+    var k = favKey(it);
+    LMC.get(k).then(function(b){ if (b) return; cacheTag('缓存中…');
+      return audioBlobOf(it).then(function(blob){ return LMC.put(k, blob, { name: it.name, singer: it.singer }); })
+        .then(function(){ cacheTag('已存本地'); });
+    }).catch(function(){ cacheTag('缓存失败'); });
+  }
+  function dropCache(it){
+    var k = favKey(it);
+    LMC.del(k).catch(function(){});
+  }
+  function favAdd(it){ if (!it || isFav(it)) return; favs.unshift(favPick(it)); favSave(); cacheSong(it); }
+  function favDel(it){ var k = favKey(it); favs = favs.filter(function(f){ return favKey(f) !== k; }); favSave(); dropCache(it); }
   function favToggle(it){ if (!it) return; if (isFav(it)) favDel(it); else favAdd(it); syncFavUi(); }
+  /* 启动清理：收藏里已经没有的缓存直接删掉，避免取消收藏后残留 */
+  LMC.keys().then(function(ks){
+    (ks || []).forEach(function(k){ if (!favs.some(function(f){ return favKey(f) === k; })) LMC.del(k); });
+  }).catch(function(){});
   /* 播放条爱心 = 收藏列表开关：空心=播放列表，实心紫=正在看收藏 */
   function syncFavUi(){
     if (favBtn) favBtn.classList.toggle('on', favMode);
@@ -2981,7 +3054,7 @@ requestAnimationFrame(frame);
   audio.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px';
   document.body.appendChild(audio);
 
-  var items = [], idx = -1, quality = '320k';
+  var items = [], idx = -1, quality = '320k', curObjUrl = '';
   var ctx = null, analyser = null, srcNode = null, freq = null, raf = 0;
   var lyricLines = [], lyricIdx = -1, lyricOn = false;
   var lyricReq = 0;
@@ -3142,10 +3215,27 @@ requestAnimationFrame(frame);
     setCover(it);
     var st0 = document.getElementById('lmNowS'); if (st0) st0.textContent = '取链中…';
 
+    var startFromCache = function(){
+      if (!isFav(it)) return Promise.resolve(false);
+      return LMC.get(favKey(it)).then(function(b){
+        if (!b) return false;
+        if (curObjUrl) { try { URL.revokeObjectURL(curObjUrl); } catch(e){} }
+        curObjUrl = URL.createObjectURL(b);
+        audio.src = curObjUrl;
+        srcEl.dataset.src = '本地缓存';
+        srcEl.textContent = '本地缓存';
+        initGraph();
+        return audio.play().then(function(){
+          playBtn.classList.add('on'); fab.classList.add('on');
+          setCover(it); loadLyric(it);
+          return true;
+        });
+      }).catch(function(){ return false; });
+    };
     var attempt = function(round){
       api('/url', { hash: it.hash, hq: it.hashes['320k'] || '', sq: it.hashes['flac'] || '', albumId: it.albumId, quality: quality })
         .then(function(j){
-          if (srcEl) srcEl.textContent = '酷狗 · ' + (j.via || '自动');
+          if (srcEl) { srcEl.dataset.src = '酷狗 · ' + (j.via || '自动'); srcEl.textContent = srcEl.dataset.src; }
           if (j.tried && j.tried.length > 1 && srcEl) srcEl.title = '自动切源：' + j.tried.map(function(t){ return t.id + (t.ok ? '✓' : '✗') }).join(' → ');
           audio.src = API + '/stream?u=' + encodeURIComponent(j.url) + '&r=' + round + '_' + Date.now();
           initGraph();
@@ -3169,7 +3259,7 @@ requestAnimationFrame(frame);
           var st2 = document.getElementById('lmNowS'); if (st2) st2.textContent = '播放失败：' + e.message;
         });
     };
-    attempt(0);
+    startFromCache().then(function(ok){ if (!ok) attempt(0); });
   }
 
   function toggle(){
