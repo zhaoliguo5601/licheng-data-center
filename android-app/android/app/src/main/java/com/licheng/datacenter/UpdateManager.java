@@ -10,46 +10,40 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
-import android.util.TypedValue;
-import android.widget.LinearLayout;
-import android.widget.ProgressBar;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.FileProvider;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 /**
  * APP 本体在线升级（OTA）。
  *
- * 流程：启动时后台拉取远端 version.json → 与本机 versionCode 比对 →
- * 有新版弹确认框 → 带进度条下载 APK 到缓存目录 → 检查「安装未知应用」权限
- * （未授权则引导到系统设置，返回后自动续装）→ 调系统安装器覆盖安装。
+ * 流程：启动时后台拉 version.json → 与 versionCode 比对 → 有新版弹确认 →
+ * 自动择优下载线路 → 进度弹窗展示速度/剩余时间 → 安装未知应用授权 → 系统安装器覆盖。
  *
- * 下载加固（v1.5）：
- * - 连接超时 15s、读取超时 45s；
- * - 双线路自动切换：主线路失败后切备用线路（备用地址由 version.json 动态下发，
- *   避免写死快照导致下到旧版本包）；
- * - 每条线路最多 3 次重试，阶梯间隔 2s / 4s / 6s；
- * - 支持 Range 断点续传，重试/切线路都不从头拉取已下载部分；
- * - 多次失败后弹窗提供「复制下载链接」（优先备用线路），可到浏览器手动下载兜底。
- *
- * 说明：
- * - 网页/看板功能走远端站点更新，不走这里；这里只负责原生壳本身的升级。
- * - 覆盖安装要求新旧包签名一致；正式发版需固定一套 keystore。
- * - 下载/解析失败不阻断正常使用，弹窗提示原因。
+ * 下载加固：
+ * - 清单单源：CF 主站 version.json（北京镜像已于 2026-11-30 下线）；
+ * - 多源择优：并发探测各线路（总预算 4 秒，谁先回谁上），慢的跳过，不再串行干等；
+ * - 低速看门狗：2 秒窗口平均低于 20KB/s 立即断开换线（Range 续传不重下）；
+ * - 空转看门狗：读超时 9 秒，卡死就换线；
+ * - 下完按 version.json 的 size / md5 校验，不符就删包重下，杜绝装到半截包。
  */
 public class UpdateManager {
 
@@ -58,18 +52,17 @@ public class UpdateManager {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private static final int MAX_RETRY = 3;
-    private static final int CONNECT_TIMEOUT = 15000;
-    private static final int READ_TIMEOUT = 45000;
-    /** 阶梯重试间隔：第 1 次重试等 2s，第 2 次等 4s，第 3 次等 6s。 */
-    private static final long[] RETRY_DELAYS_MS = {2000L, 4000L, 6000L};
-    /** 主线路整体失败、切到备用线路前的等待。 */
-    private static final long SWITCH_DELAY_MS = 2000L;
+    private static final int CONNECT_TIMEOUT = 8000;
+    private static final int READ_TIMEOUT = 9000;
+    private static final long[] RETRY_DELAYS_MS = {1200L, 2500L, 4000L};
+    private static final long SWITCH_DELAY_MS = 900L;
+    private static final double SLOW_BYTES_PER_SEC = 20000.0;
+    private static final long PROBE_BUDGET_MS = 4000L;
 
-    /** 下载完成、等待安装的 APK（含授权返回后续装场景） */
     private static File pendingApk;
-    private static AlertDialog progressDialog;
-    private static ProgressBar progressBar;
-    private static TextView progressText;
+    private static volatile boolean cancelled = false;
+    private static volatile HttpURLConnection activeConn = null;
+    private static OtaDialog otaDialog;
 
     public static void checkForUpdate(final Activity activity) {
         if (activity == null) return;
@@ -82,34 +75,33 @@ public class UpdateManager {
         }
         IO.execute(() -> {
             try {
-                URL url = new URL(VERSION_URL);
-                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                conn.setConnectTimeout(CONNECT_TIMEOUT);
-                conn.setReadTimeout(CONNECT_TIMEOUT);
-                conn.setRequestMethod("GET");
-                conn.setInstanceFollowRedirects(true);
-                int code = conn.getResponseCode();
-                if (code != 200) return;
+                String body = fetchText(VERSION_URL);
+                if (body == null || body.trim().isEmpty()) return;
 
-                InputStream is = conn.getInputStream();
-                StringBuilder sb = new StringBuilder();
-                byte[] buf = new byte[4096];
-                int n;
-                while ((n = is.read(buf)) != -1) sb.append(new String(buf, 0, n, "UTF-8"));
-                is.close();
-                conn.disconnect();
-
-                JSONObject json = new JSONObject(sb.toString());
+                JSONObject json = new JSONObject(body);
                 int newCode = json.optInt("versionCode", 0);
                 String newName = json.optString("versionName", "");
                 String changelog = json.optString("changelog", "");
-                String apkUrl = json.optString("apkUrl", "");
-                String apkUrlBackup = json.optString("apkUrlBackup", "");
                 boolean force = json.optBoolean("force", false);
+                final long size = json.optLong("size", 0);
+                final String md5 = json.optString("md5", "");
 
-                if (newCode > localCode && !apkUrl.isEmpty()) {
-                    MAIN.post(() -> promptUpdate(activity, newName, changelog,
-                            apkUrl, apkUrlBackup, force));
+                List<String> urls = new ArrayList<>();
+                JSONArray arr = json.optJSONArray("apkUrls");
+                if (arr != null) {
+                    for (int i = 0; i < arr.length(); i++) {
+                        String u = arr.optString(i, "");
+                        if (!u.isEmpty() && !urls.contains(u)) urls.add(u);
+                    }
+                }
+                for (String k : new String[]{"apkUrlGh", "apkUrl", "apkUrlBackup"}) {
+                    String u = json.optString(k, "");
+                    if (!u.isEmpty() && !urls.contains(u)) urls.add(u);
+                }
+
+                if (newCode > localCode && !urls.isEmpty()) {
+                    final List<String> fUrls = urls;
+                    MAIN.post(() -> promptUpdate(activity, newName, changelog, fUrls, force, size, md5));
                 }
             } catch (Exception ignored) {
                 // 网络不可达或清单异常：不阻断使用
@@ -117,32 +109,72 @@ public class UpdateManager {
         });
     }
 
+    /** 拉取一份文本清单；失败返回 null。 */
+    private static String fetchText(String url) {
+        HttpURLConnection conn = null;
+        try {
+            conn = (HttpURLConnection) new URL(url).openConnection();
+            conn.setConnectTimeout(CONNECT_TIMEOUT);
+            conn.setReadTimeout(CONNECT_TIMEOUT);
+            conn.setRequestMethod("GET");
+            conn.setInstanceFollowRedirects(true);
+            if (conn.getResponseCode() != 200) return null;
+            InputStream is = conn.getInputStream();
+            StringBuilder sb = new StringBuilder();
+            byte[] buf = new byte[4096];
+            int n;
+            while ((n = is.read(buf)) != -1) sb.append(new String(buf, 0, n, "UTF-8"));
+            is.close();
+            return sb.toString();
+        } catch (Exception e) {
+            return null;
+        } finally {
+            if (conn != null) try { conn.disconnect(); } catch (Exception ignored) {}
+        }
+    }
+
     private static void promptUpdate(final Activity activity, String versionName,
-                                     String changelog, String apkUrl,
-                                     String apkUrlBackup, boolean force) {
+                                     String changelog, final List<String> urls, boolean force,
+                                     final long size, final String md5) {
         String message = "新版本 " + versionName + "\n\n" + (changelog.isEmpty() ? "有更新可用。" : changelog);
         AlertDialog.Builder builder = new AlertDialog.Builder(activity)
                 .setTitle("发现新版本")
                 .setMessage(message)
                 .setCancelable(!force)
-                .setPositiveButton("立即更新", (d, w) -> downloadAndInstall(activity, apkUrl, apkUrlBackup));
+                .setPositiveButton("立即更新", (d, w) -> downloadAndInstall(activity, versionName, urls, size, md5));
         if (!force) {
             builder.setNegativeButton("稍后再说", null);
         }
         builder.show();
     }
 
-    private static void downloadAndInstall(final Activity activity,
-                                           String apkUrl, String apkUrlBackup) {
-        showProgress(activity);
+    private static void downloadAndInstall(final Activity activity, final String versionName,
+                                           final List<String> urls, final long size, final String md5) {
+        cancelled = false;
+        MAIN.post(() -> {
+            otaDialog = new OtaDialog(activity, versionName, () -> {
+                cancelled = true;
+                HttpURLConnection c = activeConn;
+                if (c != null) {
+                    try { c.disconnect(); } catch (Exception ignored) {}
+                }
+            });
+            otaDialog.show();
+            otaDialog.setStatus("正在探测 " + urls.size() + " 条线路…");
+        });
+
         IO.execute(() -> {
-            File apk = new File(activity.getCacheDir(), "update.apk");
-            List<String> urls = buildUrls(apkUrl, apkUrlBackup);
-            // 兜底复制链接：优先备用线路，无备用则主线路。
-            final String copyUrl = (apkUrlBackup != null && !apkUrlBackup.isEmpty())
-                    ? apkUrlBackup : apkUrl;
+            // 缓存包按版本命名，避免旧版本残包被 Range 续传拼成坏包
+            File apk = new File(activity.getCacheDir(), "update-" + versionName + ".apk");
+            File legacy = new File(activity.getCacheDir(), "update.apk");
+            try { if (legacy.exists()) legacy.delete(); } catch (Exception ignored) {}
+            if (apk.exists() && size > 0 && apk.length() >= size) {
+                try { apk.delete(); } catch (Exception ignored) {}
+            }
+
+            final String copyUrl = urls.size() > 1 ? urls.get(1) : urls.get(0);
             try {
-                File result = downloadWithRetry(urls, apk);
+                File result = downloadWithRetry(otaDialog, urls, apk, size, md5);
                 pendingApk = result;
                 MAIN.post(() -> {
                     dismissProgress();
@@ -152,58 +184,146 @@ public class UpdateManager {
                 final String reason = e.getMessage() == null ? "网络异常" : e.getMessage();
                 MAIN.post(() -> {
                     dismissProgress();
-                    showError(activity, "更新下载失败：" + reason, copyUrl);
+                    if (!cancelled) showError(activity, "更新下载失败：" + reason, copyUrl);
                 });
             }
         });
     }
 
-    /** 组装下载线路：主线路在前，备用线路去重后追加。 */
-    private static List<String> buildUrls(String main, String backup) {
-        List<String> urls = new ArrayList<>();
-        if (main != null && !main.isEmpty()) urls.add(main);
-        if (backup != null && !backup.isEmpty() && !backup.equals(main)) urls.add(backup);
-        return urls;
+    /**
+     * 并发探测各线路：全部同时发 Range 0-0，总预算 4 秒；先回的成功者优先，
+     * 已有可用线路后再给更快的 300ms 机会就收手，不在慢线路上白等。
+     */
+    private static String pickSource(List<String> urls) {
+        if (urls.size() <= 1) return urls.isEmpty() ? null : urls.get(0);
+        final List<String> list = urls;
+        ExecutorService pool = Executors.newFixedThreadPool(list.size());
+        List<Future<Long>> futures = new ArrayList<>();
+        for (String u : list) {
+            futures.add(pool.submit((Callable<Long>) () -> {
+                long t0 = System.currentTimeMillis();
+                HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
+                c.setConnectTimeout(4000);
+                c.setReadTimeout(4000);
+                c.setInstanceFollowRedirects(true);
+                c.setRequestProperty("Range", "bytes=0-0");
+                c.setRequestProperty("Accept-Encoding", "identity");
+                int code = c.getResponseCode();
+                InputStream is = c.getInputStream();
+                byte[] b = new byte[8];
+                is.read(b);
+                is.close();
+                c.disconnect();
+                return (code == 200 || code == 206) ? (System.currentTimeMillis() - t0) : Long.MAX_VALUE;
+            }));
+        }
+
+        String best = null;
+        long bestMs = Long.MAX_VALUE;
+        long deadline = System.currentTimeMillis() + PROBE_BUDGET_MS;
+        long firstOkAt = 0;
+        while (System.currentTimeMillis() < deadline) {
+            boolean allDone = true;
+            for (int i = 0; i < futures.size(); i++) {
+                Future<Long> f = futures.get(i);
+                if (!f.isDone()) { allDone = false; continue; }
+                try {
+                    long ms = f.get();
+                    if (ms < bestMs && ms != Long.MAX_VALUE) {
+                        bestMs = ms;
+                        best = list.get(i);
+                        if (firstOkAt == 0) firstOkAt = System.currentTimeMillis();
+                    }
+                } catch (Exception ignored) {}
+            }
+            if (allDone) break;
+            if (best != null && System.currentTimeMillis() - firstOkAt > 300) break;
+            sleep(60);
+        }
+        pool.shutdownNow();
+        if (best != null) return best;
+        // 全部探测失败：按清单给出的顺序硬试（GitHub 直链 → CF 主站）
+        return list.get(0);
     }
 
-    /**
-     * 多线路 + 阶梯重试。每条线路最多 MAX_RETRY 次；已下载的半截包保留以便断点续传。
-     * 一条线路全部失败后短暂等待，再切下一条线路。
-     */
-    private static File downloadWithRetry(List<String> urls, File apk) throws Exception {
+    private static String labelOf(String url) {
+        if (url == null) return "未知";
+        if (url.contains("github.com")) return "GitHub 直连（国内较快）";
+        if (url.contains("pages.dev")) return "Cloudflare 主站";
+        return "备用线路";
+    }
+
+    private static File downloadWithRetry(OtaDialog dlg, List<String> urls, File apk,
+                                          long expectedSize, String expectedMd5) throws Exception {
+        String best = pickSource(urls);
+        List<String> order = new ArrayList<>();
+        if (best != null) order.add(best);
+        for (String u : urls) if (!u.equals(best)) order.add(u);
+
         Exception last = null;
-        for (int li = 0; li < urls.size(); li++) {
-            String url = urls.get(li);
+        for (int li = 0; li < order.size(); li++) {
+            if (cancelled) throw new Exception("已取消");
+            String url = order.get(li);
+            if (dlg != null) dlg.setSource(labelOf(url));
             for (int attempt = 1; attempt <= MAX_RETRY; attempt++) {
+                if (cancelled) throw new Exception("已取消");
                 try {
-                    return downloadOnce(url, apk);
+                    File f = downloadOnce(dlg, url, apk);
+                    verify(f, expectedSize, expectedMd5);
+                    return f;
                 } catch (Exception e) {
                     last = e;
-                    if (attempt < MAX_RETRY) {
-                        sleep(RETRY_DELAYS_MS[attempt - 1]);
-                    }
+                    if (attempt < MAX_RETRY) sleep(RETRY_DELAYS_MS[attempt - 1]);
                 }
             }
-            // 本线路三次全失败，切下一条线路前等待。
-            if (li < urls.size() - 1) sleep(SWITCH_DELAY_MS);
+            if (li < order.size() - 1) sleep(SWITCH_DELAY_MS);
         }
         throw last != null ? last : new Exception("下载失败，请稍后重试");
     }
 
+    /** 按清单里的 size / md5 校验，不符就删包（避免半截包被当成完整包安装）。 */
+    private static void verify(File apk, long expectedSize, String expectedMd5) throws Exception {
+        if (!apk.exists() || apk.length() <= 0) throw new Exception("安装包为空，请稍后重试");
+        if (expectedSize > 0 && apk.length() != expectedSize) {
+            long got = apk.length();
+            try { apk.delete(); } catch (Exception ignored) {}
+            throw new Exception("包大小不符（" + got + "/" + expectedSize + "），已删除重试");
+        }
+        if (expectedMd5 != null && expectedMd5.length() == 32) {
+            String got = md5Of(apk);
+            if (!expectedMd5.equalsIgnoreCase(got)) {
+                try { apk.delete(); } catch (Exception ignored) {}
+                throw new Exception("包校验失败，已删除重试");
+            }
+        }
+    }
+
+    private static String md5Of(File f) {
+        try (FileInputStream in = new FileInputStream(f)) {
+            MessageDigest md = MessageDigest.getInstance("MD5");
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) != -1) md.update(buf, 0, n);
+            StringBuilder sb = new StringBuilder();
+            for (byte b : md.digest()) sb.append(String.format("%02x", b));
+            return sb.toString();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
     /**
-     * 单次下载。若本地已有半截包则带 Range 请求续传（206 追加写）；
-     * 服务端不支持续传返回 200 时从头覆盖写。
+     * 单次下载：支持 Range 续传；2 秒慢速窗口 < 20KB/s 就断开换线，9 秒无数据也换线。
      */
-    private static File downloadOnce(String apkUrl, File apk) throws Exception {
+    private static File downloadOnce(OtaDialog dlg, String apkUrl, File apk) throws Exception {
         long existing = apk.exists() ? apk.length() : 0;
         HttpURLConnection conn = (HttpURLConnection) new URL(apkUrl).openConnection();
+        activeConn = conn;
         conn.setConnectTimeout(CONNECT_TIMEOUT);
         conn.setReadTimeout(READ_TIMEOUT);
         conn.setInstanceFollowRedirects(true);
         conn.setRequestProperty("Accept-Encoding", "identity");
-        if (existing > 0) {
-            conn.setRequestProperty("Range", "bytes=" + existing + "-");
-        }
+        if (existing > 0) conn.setRequestProperty("Range", "bytes=" + existing + "-");
 
         int code = conn.getResponseCode();
         boolean resume = code == 206 && existing > 0;
@@ -217,23 +337,44 @@ public class UpdateManager {
 
         FileOutputStream fos = new FileOutputStream(apk, resume);
         long done = base;
+        long winStart = System.currentTimeMillis();
+        long lastUi = 0;
+        long winBytes = 0;
         InputStream is = conn.getInputStream();
-        byte[] buf = new byte[8192];
+        byte[] buf = new byte[16384];
         int n;
-        while ((n = is.read(buf)) != -1) {
-            fos.write(buf, 0, n);
-            done += n;
-            final long fDone = done;
-            final long fTotal = total;
-            MAIN.post(() -> updateProgress(fDone, fTotal));
-        }
-        fos.flush();
-        fos.close();
-        is.close();
-        conn.disconnect();
+        try {
+            while ((n = is.read(buf)) != -1) {
+                if (cancelled) throw new Exception("已取消");
+                fos.write(buf, 0, n);
+                done += n;
+                winBytes += n;
+                long now = System.currentTimeMillis();
 
-        if (!apk.exists() || apk.length() <= 0) {
-            throw new Exception("安装包为空，请稍后重试");
+                final long fDone = done;
+                final long fTotal = total;
+                // 16KB 一块的原始回调太密，会把主线程塞满导致中间帧全丢，按 70ms 节流
+                if (dlg != null && (fDone >= fTotal || now - lastUi >= 70)) {
+                    lastUi = now;
+                    MAIN.post(() -> dlg.update(fDone, fTotal));
+                }
+
+                long span = now - winStart;
+                if (span >= 2000) {
+                    double bps = winBytes * 1000.0 / span;
+                    winStart = now;
+                    winBytes = 0;
+                    boolean incomplete = total > 0 && done < total;
+                    if (incomplete && bps < SLOW_BYTES_PER_SEC) {
+                        throw new Exception("该线路太慢（" + Math.round(bps / 1024) + "KB/s），自动切换");
+                    }
+                }
+            }
+        } finally {
+            try { fos.flush(); fos.close(); } catch (Exception ignored) {}
+            try { is.close(); } catch (Exception ignored) {}
+            try { conn.disconnect(); } catch (Exception ignored) {}
+            activeConn = null;
         }
         return apk;
     }
@@ -244,6 +385,13 @@ public class UpdateManager {
         } catch (InterruptedException ie) {
             Thread.currentThread().interrupt();
         }
+    }
+
+    private static void dismissProgress() {
+        MAIN.post(() -> {
+            if (otaDialog != null) otaDialog.dismiss();
+            otaDialog = null;
+        });
     }
 
     /** 安装前检查「安装未知应用」权限；未授权先引导到系统设置。 */
@@ -283,7 +431,7 @@ public class UpdateManager {
         }
     }
 
-    private static boolean canInstall(android.content.Context ctx) {
+    private static boolean canInstall(Context ctx) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             return ctx.getPackageManager().canRequestPackageInstalls();
         }
@@ -310,53 +458,6 @@ public class UpdateManager {
         }
     }
 
-    // ---------- 进度对话框 ----------
-
-    private static void showProgress(Activity activity) {
-        LinearLayout box = new LinearLayout(activity);
-        box.setOrientation(LinearLayout.VERTICAL);
-        int pad = dp(activity, 20);
-        box.setPadding(pad, pad, pad, pad);
-
-        progressBar = new ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal);
-        progressBar.setMax(100);
-        progressText = new TextView(activity);
-        progressText.setPadding(0, dp(activity, 12), 0, 0);
-
-        box.addView(progressBar);
-        box.addView(progressText);
-
-        progressDialog = new AlertDialog.Builder(activity)
-                .setTitle("正在下载更新")
-                .setView(box)
-                .setCancelable(false)
-                .create();
-        progressDialog.show();
-        updateProgress(0, -1);
-    }
-
-    private static void updateProgress(long done, long total) {
-        if (progressBar == null || progressText == null) return;
-        if (total > 0) {
-            progressBar.setIndeterminate(false);
-            int pct = (int) Math.min(100, done * 100 / total);
-            progressBar.setProgress(pct);
-            progressText.setText(formatSize(done) + " / " + formatSize(total) + "（" + pct + "%）");
-        } else {
-            progressBar.setIndeterminate(true);
-            progressText.setText("已下载 " + formatSize(done) + "…");
-        }
-    }
-
-    private static void dismissProgress() {
-        if (progressDialog != null && progressDialog.isShowing()) {
-            progressDialog.dismiss();
-        }
-        progressDialog = null;
-        progressBar = null;
-        progressText = null;
-    }
-
     private static void showError(Activity activity, String message, String apkUrl) {
         AlertDialog.Builder builder = new AlertDialog.Builder(activity)
                 .setTitle("提示")
@@ -377,16 +478,5 @@ public class UpdateManager {
         } catch (Exception e) {
             Toast.makeText(ctx, "复制失败，请手动记录下载地址", Toast.LENGTH_SHORT).show();
         }
-    }
-
-    private static int dp(android.content.Context ctx, int value) {
-        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
-                ctx.getResources().getDisplayMetrics());
-    }
-
-    private static String formatSize(long bytes) {
-        if (bytes < 1024) return bytes + " B";
-        if (bytes < 1024 * 1024) return String.format("%.1f KB", bytes / 1024.0);
-        return String.format("%.2f MB", bytes / (1024.0 * 1024));
     }
 }
