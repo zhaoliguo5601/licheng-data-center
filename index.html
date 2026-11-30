@@ -1777,9 +1777,6 @@ requestAnimationFrame(frame);
 #lcModel{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 #lcModel option{background:#0a141c;color:#eafcff}
 /* 表盘触发器：外观沿用原青色胶囊，文字=当前模型，右侧下拉箭头 */
-#lcVoice{flex:0 0 auto;font:500 10.5px/1 ui-monospace,Menlo,monospace;color:#9fe7d0;background:rgba(0,229,180,.08);
-  border:1px solid rgba(0,229,180,.22);border-radius:9px;padding:6px 8px;outline:none;cursor:pointer;white-space:nowrap}
-#lcVoice.cloud{color:#9fc4ff;background:rgba(80,150,255,.10);border-color:rgba(80,150,255,.28)}
 #lcModelTrigger{margin-right:auto;display:flex;align-items:center;gap:6px;font:500 11px/1 ui-monospace,Menlo,monospace;color:#7fd9e8;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);border-radius:9px;padding:6px 10px;outline:none;cursor:pointer;max-width:170px;transition:border-color .2s,background .2s}
 #lcModelTrigger:hover{background:rgba(0,229,255,.14);border-color:rgba(0,229,255,.38)}
 #lcModelTrigger .pt-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1876,7 +1873,6 @@ requestAnimationFrame(frame);
         <svg class="pt-arrow" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
       </button>
       <button id="lmFab" aria-label="立橙音乐" title="立橙音乐">♪</button>
-      <button id="lcVoice" type="button" aria-label="语音播报方式" title="切换系统音 / 云端音">系统音</button>
       <button id="lcCollapse" type="button" aria-label="收起面板" title="收起面板">▾</button>
     </div>
     <div id="lcLog" aria-live="polite"></div>
@@ -2061,17 +2057,6 @@ requestAnimationFrame(frame);
   /* Siri 式柔和双音开场提示音：WebAudio 合成，免外部音频文件；两声正弦上扬、指数衰减 */
   var chimeCtx=null;
   var CHIME_ON=true;    // 语音提示音总开关（只在点「按住说话」/状态灯唤起语音时响）
-  /* 语音播报方式切换按钮 */
-  (function(){
-    function bind(){
-      var b=document.getElementById('lcVoice');
-      if(!b || b.__bound) return;
-      b.__bound=true;
-      /* 只有免费语音一种模式，不再提供云端切换 */
-    }
-    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bind); else bind();
-    setTimeout(function(){ bind(); syncVoiceBtn(); }, 300);
-  })();
   function playChime(){
     try{
       var C=(window.AudioContext||window.webkitAudioContext); if(!C) return;
@@ -2409,39 +2394,72 @@ requestAnimationFrame(frame);
     var d=brandDot(); if(d) d.classList.toggle('busy', !!mode && mode!=='idle');
   }
 
-  /* TTS 播报：Worker 聚合返回完整 mp3 base64；失败重试一次，仍失败用系统 TTS 兜底 */
-  /* 播报方式：system=手机本地引擎（零网络零额度） / cloud=云端 TTS */
-  var VOICE_KEY='lm_voice_v1';
-  var voiceMode=(function(){ try{ var v=localStorage.getItem(VOICE_KEY); return v==='cloud'?'cloud':'system'; }catch(e){ return 'system'; } })();
-  function syncVoiceBtn(){
-    var b=document.getElementById('lcVoice'); if(!b) return;
-    var sys = !!window.LcdcTts;
-    b.textContent = sys ? '系统音' : '浏览器音';
-    b.classList.remove('cloud');
-    b.title = voiceMode==='system' ? '当前：手机本地语音（免费）；点击切云端音' : '当前：云端 TTS；点击切系统音';
-  }
+  /* TTS 播报：统一走 Agent 云端免费语音（FC /api/tts → 自托管 edge-tts），网页与 APP 同一音色 */
   window.__ttsDone=function(){ stopSpeakLevels(); fxSetState('idle'); if(!working) setStatus('待命','idle'); };
+
+  /* 按标点切句：首句最短，保证开口快；后续并行预取 */
+  function splitSentences(t){
+    var parts=t.split(/(?<=[。！？；!?;\n])/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var out=[];
+    parts.forEach(function(p){
+      if(p.length<=28){ out.push(p); return; }
+      p.split(/(?<=[，,、：:])/).forEach(function(q){ if(q.trim()) out.push(q.trim()); });
+    });
+    return out.length?out:[t];
+  }
+
+  var speakToken=0, speakQueue=[], speakPlaying=false;
+
+  function ttsFetch(text){
+    /* 只走语音后端（FC → 自托管 edge-tts）；对话兜底通道不含语音路由，不参与 */
+    return fetch(LCDC_API_BASE + '/api/tts', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:text})
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if(!d || !d.ok || !d.audio) throw new Error((d&&d.error)||'tts_failed');
+      var bin=atob(d.audio), n=bin.length, buf=new Uint8Array(n);
+      for(var i=0;i<n;i++) buf[i]=bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));
+    });
+  }
+
+  function speakStop(){
+    speakToken++; speakQueue=[]; speakPlaying=false;
+    if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl.src=''; audioEl=null; }
+    stopSpeakLevels(); fxSetState('idle'); if(!working) setStatus('待命','idle');
+  }
+
+  /* 串行播报队列：播第 n 句时预取第 n+1 句，句间无缝 */
+  function speakPlayQueue(token){
+    if(token!==speakToken) return;
+    if(!speakQueue.length){ speakPlaying=false; window.__ttsDone(); return; }
+    speakPlaying=true;
+    var item=speakQueue[0];
+    if(!item.url){
+      ttsFetch(item.text).then(function(u){ item.url=u; speakPlayQueue(token); }).catch(function(){
+        speakQueue.shift(); speakPlayQueue(token);
+      });
+      return;
+    }
+    var el=new Audio(item.url);
+    audioEl=el;
+    hookSpeakAnalyser(el);
+    setStatus('播报中…','speaking'); fxSetState('speaking'); startSpeakLevels();
+    el.onended=function(){ speakQueue.shift(); setTimeout(function(){ speakPlayQueue(token); }, 30); };
+    el.onerror=function(){ speakQueue.shift(); speakPlayQueue(token); };
+    var pr=el.play();
+    if(pr&&pr.catch) pr.catch(function(){ speakQueue.shift(); speakPlayQueue(token); });
+    /* 预取下一句 */
+    var nx=speakQueue[1];
+    if(nx && !nx.url) ttsFetch(nx.text).then(function(u){ nx.url=u; }).catch(function(){});
+  }
+
   function speak(text){
     var t=String(text||'').replace(/```[\s\S]*?```/g,' 代码略。 ').replace(/[*#`>_~]/g,'').replace(/\s+/g,' ').trim().slice(0,500);
     if(!t) return;
-    if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl=null; }
-    stopSpeakLevels();
-    speakTry(t);
-  }
-  function speakTry(t){
-    try{
-      if(window.LcdcTts){ window.LcdcTts.speak(t, 1.0); setStatus('播报中…','speaking'); fxSetState('speaking'); startSpeakLevels(); return; }
-      if(window.speechSynthesis && window.SpeechSynthesisUtterance){
-        var u=new SpeechSynthesisUtterance(t.slice(0,300));
-        u.lang='zh-CN'; u.rate=1.02;
-        setStatus('播报中…','speaking'); fxSetState('speaking'); startSpeakLevels();
-        u.onend=function(){ stopSpeakLevels(); fxSetState('idle'); if(!working) setStatus('待命','idle'); };
-        u.onerror=function(){ stopSpeakLevels(); fxSetState('idle'); if(!working) setStatus('待命','idle'); };
-        window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
-        return;
-      }
-    }catch(e){}
-    if(!working) setStatus('待命','idle');
+    speakStop();
+    var token=++speakToken;
+    speakQueue=splitSentences(t).map(function(s){ return {text:s}; });
+    speakPlayQueue(token);
   }
 
   function isOpenCommand(text){
