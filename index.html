@@ -1930,7 +1930,6 @@ requestAnimationFrame(frame);
     });
   }
   var MODELS_ENDPOINT = CHAT_ENDPOINT.replace(/\/chat$/, "/models");
-  var TTS_ENDPOINT = CHAT_ENDPOINT.replace(/\/chat$/, "/tts");
   var ASR_ENDPOINT = CHAT_ENDPOINT.replace(/\/chat$/, "/asr");
   var ASR_RECOGNIZE_ENDPOINT = ASR_ENDPOINT + "/recognize";
   var CMDS_ENDPOINT = CHAT_ENDPOINT.replace(/\/chat$/, "/commands");
@@ -2068,14 +2067,7 @@ requestAnimationFrame(frame);
       var b=document.getElementById('lcVoice');
       if(!b || b.__bound) return;
       b.__bound=true;
-      b.addEventListener('click', function(){
-        voiceMode = voiceMode==='system' ? 'cloud':'system';
-        try{ localStorage.setItem(VOICE_KEY, voiceMode); }catch(e){}
-        try{ if(audioEl){ audioEl.pause(); audioEl=null; } }catch(e){}
-        try{ if(window.LcdcTts) window.LcdcTts.stop(); }catch(e){}
-        syncVoiceBtn();
-        setStatus(voiceMode==='system'?'已切换：系统音（本地，免费）':'已切换：云端音','idle');
-      });
+      /* 只有免费语音一种模式，不再提供云端切换 */
     }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bind); else bind();
     setTimeout(function(){ bind(); syncVoiceBtn(); }, 300);
@@ -2423,9 +2415,9 @@ requestAnimationFrame(frame);
   var voiceMode=(function(){ try{ var v=localStorage.getItem(VOICE_KEY); return v==='cloud'?'cloud':'system'; }catch(e){ return 'system'; } })();
   function syncVoiceBtn(){
     var b=document.getElementById('lcVoice'); if(!b) return;
-    var sys = (voiceMode==='system' && window.LcdcTts);
-    b.textContent = voiceMode==='system' ? (sys?'系统音':'系统音*') : '云端音';
-    b.classList.toggle('cloud', voiceMode==='cloud');
+    var sys = !!window.LcdcTts;
+    b.textContent = sys ? '系统音' : '浏览器音';
+    b.classList.remove('cloud');
     b.title = voiceMode==='system' ? '当前：手机本地语音（免费）；点击切云端音' : '当前：云端 TTS；点击切系统音';
   }
   window.__ttsDone=function(){ stopSpeakLevels(); fxSetState('idle'); if(!working) setStatus('待命','idle'); };
@@ -2434,48 +2426,22 @@ requestAnimationFrame(frame);
     if(!t) return;
     if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl=null; }
     stopSpeakLevels();
-    if(voiceMode==='system' && window.LcdcTts){
-      try{
-        window.LcdcTts.speak(t, 1.0);
-        setStatus('播报中…','speaking'); fxSetState('speaking'); startSpeakLevels();
-        return;
-      }catch(e){}
-    }
-    speakTry(t, 0);
+    speakTry(t);
   }
-  function speakTry(t, round){
-    apiPost('/api/tts',{text:t}, 26000)
-      .then(function(d){
-        if(!d||!d.audio){ setStatus('待命','idle'); return; }
-        var bin=atob(d.audio), u8=new Uint8Array(bin.length);
-        for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
-        var blob=new Blob([u8],{type:'audio/mpeg'});
-        var url=URL.createObjectURL(blob);
-        audioEl=new Audio(url);
-        hookSpeakAnalyser(audioEl);
-        setStatus('播报中…','speaking');
-        fxSetState('speaking');
-        startSpeakLevels();
-        var cleanup=function(){ URL.revokeObjectURL(url); stopSpeakLevels(); fxSetState('idle'); audioEl=null; };
-        audioEl.onended=function(){ cleanup(); if(!working) setStatus('待命','idle'); };
-        audioEl.onerror=function(){ cleanup(); if(!working) setStatus('待命','idle'); };
-        audioEl.play().catch(function(){ cleanup(); if(!working) setStatus('待命','idle'); });
-      })
-      .catch(function(){
-        if(round < 1){ setTimeout(function(){ speakTry(t, 1); }, 500); return; }
-        try{
-          if(window.speechSynthesis && window.SpeechSynthesisUtterance){
-            var u=new SpeechSynthesisUtterance(t.slice(0,200));
-            u.lang='zh-CN'; u.rate=1.02;
-            setStatus('播报中…','speaking'); fxSetState('speaking');
-            u.onend=function(){ fxSetState('idle'); if(!working) setStatus('待命','idle'); };
-            u.onerror=function(){ fxSetState('idle'); if(!working) setStatus('待命','idle'); };
-            window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
-            return;
-          }
-        }catch(e){}
-        if(!working) setStatus('待命','idle');
-      });
+  function speakTry(t){
+    try{
+      if(window.LcdcTts){ window.LcdcTts.speak(t, 1.0); setStatus('播报中…','speaking'); fxSetState('speaking'); startSpeakLevels(); return; }
+      if(window.speechSynthesis && window.SpeechSynthesisUtterance){
+        var u=new SpeechSynthesisUtterance(t.slice(0,300));
+        u.lang='zh-CN'; u.rate=1.02;
+        setStatus('播报中…','speaking'); fxSetState('speaking'); startSpeakLevels();
+        u.onend=function(){ stopSpeakLevels(); fxSetState('idle'); if(!working) setStatus('待命','idle'); };
+        u.onerror=function(){ stopSpeakLevels(); fxSetState('idle'); if(!working) setStatus('待命','idle'); };
+        window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+        return;
+      }
+    }catch(e){}
+    if(!working) setStatus('待命','idle');
   }
 
   function isOpenCommand(text){
