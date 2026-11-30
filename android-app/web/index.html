@@ -849,7 +849,7 @@ function buildHud(){
   });
   // 回复光带：一段弧形光沿外圈扫过，颜色取当前模型
   for (let k = 0; k < 4; k++) {
-    const m = new THREE.Mesh(new THREE.RingGeometry(2.27, 2.73, 64, 1, 0, 1.05),
+    const m = new THREE.Mesh(new THREE.RingGeometry(2.445, 2.555, 64, 1, 0, .5),
       new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide}));
     m.visible = false; spin.add(m); arcWaves.push({m, t: 9});
   }
@@ -1385,8 +1385,11 @@ function updateScene(dt){
   // 神经团活跃度：干活时按节律放电，刚收到信号时闪一下
   for (let i = 0; i < NCL; i++) {
     const a = AG[i];
-    let t = i === 0 ? .45 + .1 * Math.sin(animT * 2.2) : a.cur ? .48 + .26 * Math.sin(animT * 7 + i * 1.7) : a.inbox.length ? .14 : .05;
-    t += a.flash * 1.4 + a.bad * .7;
+    let t = i === 0 ? .45 + .1 * Math.sin(animT * 2.2) : a.cur ? .5 + .26 * Math.sin(animT * 7 + i * 1.7) : a.inbox.length ? .2 : .28 + .06 * Math.sin(animT * 1.2 + i * 1.35);
+    // 当前被调用/选中的那个团，亮度再压过其它团一头
+    if (i >= 1 && slotModels[i - 1] && slotModels[i - 1].key === selKey) t += .42;
+    if (focus === i) t += .3;   // 手动点开的团再亮一档，其余团保持可见
+    t += a.flash * 1.6 + a.bad * .8;
     AF[i * 2] += (t - AF[i * 2]) * (1 - Math.exp(-dt * 6));
   }
   AF[26] = .16 + boost * .12;
@@ -1395,9 +1398,9 @@ function updateScene(dt){
   for (let g = 0; g < 48; g++) {
     let tgt = 1;
     if (focus >= 0) {
-      if (g < NCL) tgt = g === focus ? 1 : .2;
-      else if (g === 13) tgt = .35;
-      else { const b = BUN[g - 14]; tgt = b && (b.a === focus || b.b === focus) ? 1.4 : .1; }
+      if (g < NCL) tgt = g === focus ? 1 : .62;
+      else if (g === 13) tgt = .6;
+      else { const b = BUN[g - 14]; tgt = b && (b.a === focus || b.b === focus) ? 1.4 : .45; }
     }
     AF[g * 2 + 1] += (tgt - AF[g * 2 + 1]) * (1 - Math.exp(-dt * 4));
   }
