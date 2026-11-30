@@ -18,14 +18,32 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
 
     private boolean fellBack = false;
+    private TtsBridge ttsBridge;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         enableEdgeToEdge();
         installOfflineFallback();
+        installSystemTts();
         // 启动时后台检查 APP 本体是否有新版本（OTA 覆盖安装）
         UpdateManager.checkForUpdate(this);
+    }
+
+    /** 系统 TTS 桥：对话页可切「系统音」，本地合成、零网络零额度 */
+    private void installSystemTts() {
+        try {
+            WebView wv = getBridge().getWebView();
+            if (wv == null) return;
+            ttsBridge = new TtsBridge(this, wv);
+            wv.addJavascriptInterface(ttsBridge, "LcdcTts");
+        } catch (Throwable ignored) {}
+    }
+
+    @Override
+    public void onDestroy() {
+        if (ttsBridge != null) ttsBridge.shutdown();
+        super.onDestroy();
     }
 
     /**
