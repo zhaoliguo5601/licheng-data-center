@@ -387,6 +387,8 @@ let slotHead = 0, slotAcc = 0, slotTok = 0;
 const crawl = {patrols: 6, read: 1836, bugs: 3, target: 3};
 const chanN = CH.map(() => 0), chanFlash = CH.map(() => 0);
 let boost = 0, lastHand = null, bunHot = new Float32Array(48);
+let rotOff = 0, rotOffT = 0;   // 星环相位偏移：选中模型转到正上方
+let arcWaves = [];             // 回复/切模型时按模型色沿外圈扫过的光带
 /* 对话互动状态：idle 待命 / thinking 模型思考中 / listening 聆听 / speaking 播报；由外部对话面板经 host.__chatFx 驱动 */
 let chatMode = 'idle', chatBoost = 0, chatPulseAcc = 0;
 /* 播报环形律动：speakTarget 为外部每帧推入的 72 段目标电平(0..1)，speakLevels 平滑跟随，speakGain 为整体播报强度 */
@@ -845,6 +847,12 @@ function buildHud(){
     const s = new THREE.Sprite(new THREE.SpriteMaterial({map: SPRITE, color: new THREE.Color(ch.col), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false}));
     s.position.copy(p); s.scale.setScalar(.1); spin.add(s); chanSpr.push(s);
   });
+  // 回复光带：一段弧形光沿外圈扫过，颜色取当前模型
+  for (let k = 0; k < 4; k++) {
+    const m = new THREE.Mesh(new THREE.RingGeometry(2.27, 2.73, 64, 1, 0, 1.05),
+      new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide}));
+    m.visible = false; spin.add(m); arcWaves.push({m, t: 9});
+  }
   // 中心核：CHIEF 越忙越亮
   coreSpr = new THREE.Sprite(new THREE.SpriteMaterial({map: SPRITE, color: new THREE.Color(themeHex), transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false}));
   coreSpr.scale.setScalar(2.5); world.add(coreSpr);
@@ -1400,7 +1408,9 @@ function updateScene(dt){
   probe.trail.unshift(probe.p.clone()); if (probe.trail.length > 16) probe.trail.pop();
   writeSignals();
   // HUD 转动
-  spin.rotation.z = animT * (.035 + chatBoost * .07);   // 约 3 分钟转一圈；对话思考时加速
+  const freeRot = animT * (.035 + chatBoost * .07);   // 约 3 分钟转一圈；对话思考时加速
+  rotOff += (rotOffT - rotOff) * (1 - Math.exp(-dt * 4.2));
+  spin.rotation.z = freeRot + rotOff;                // 选中模型后靠 rotOff 把它转到正上方
   tickA.rotation.z = animT * .02; tickB.rotation.z = -animT * .008;
   tapeRing.rotation.z = -animT * .028; dashRing.rotation.z = animT * .05;
   arcsA.rotation.z = animT * .09; arcsB.rotation.z = -animT * .06;
@@ -1441,6 +1451,20 @@ function updateScene(dt){
   coreSpr.material.opacity = .1 + AF[0] * .14 + boost * .05 + chatBoost * .13 + breathe * .12;
   chanSpr.forEach((s, j) => { const f = chanFlash[j]; s.material.opacity = f; s.scale.setScalar(.12 + .55 * f); });
   scans.forEach(s => { if (!s.m.visible) return; s.t += dt; const k = s.t / 1.2; if (k >= 1) { s.m.visible = false; return; } if (themeCur) s.m.material.color.copy(themeCur); s.m.scale.setScalar(.07 + .38 * k); s.m.material.opacity = (1 - k) * .9; s.m.lookAt(camera.position); });
+  // 光带：0.9 秒扫过约 330°，颜色即模型色
+  arcWaves.forEach(w => {
+    if (!w.m.visible) return;
+    w.t += dt; const k = w.t / 2.1;
+    if (k >= 1) { w.m.visible = false; return; }
+    w.m.rotation.z = w.a0 + k * TAU * .94;
+    w.m.material.opacity = .95 * Math.pow(1 - k, 1.05);
+  });
+  // 频谱推高环内丝线亮度：播报/音乐电平越大，丝线越亮越密
+  if (brainLines && u) {
+    let lv = 0; for (let s2 = 0; s2 < NSEG; s2++) lv += speakLevels[s2];
+    lv = (lv / NSEG) * speakGain;
+    u.uGain.value *= 1 + lv * .65;
+  }
   streaks.material.uniforms.uTime.value = animT; streaks.material.uniforms.uBoost.value = boost + chatBoost + breathe * .35;
   dust.rotation.y = animT * .004; dust.rotation.x = animT * .002;
 }
@@ -1657,6 +1681,26 @@ syncButtons();
 host.__nr = {ff(sec){ for (let t = 0; t < sec; t += .05) { simStep(.05); decay(.05); animT += .05; } needsT = 1; }};
 /* 对话面板桥接：setState('thinking'|'idle') 驱动 3D 互动，pulse() 回复后核心脉冲一下；
    node(ai, colHex) 点亮指定星环节点（flash + 高亮计时），并由 CHIEF 发一条该颜色信号过去。 */
+/* 把选中的模型扇区转到圆环正上方：只挪旋转相位，转完继续按原速慢转 */
+function alignToModel(i){
+  if (!spin) return;
+  const want = Math.PI / 2 - secAng(i);
+  const freeRot = animT * (.035 + chatBoost * .07);
+  let d = (want - freeRot) % TAU;
+  if (d > Math.PI) d -= TAU; else if (d < -Math.PI) d += TAU;
+  rotOffT = d;
+}
+window.__arcDbg = () => arcWaves.map(w => ({v: w.m.visible, t: +w.t.toFixed(2), o: +w.m.material.opacity.toFixed(2), z: +w.m.rotation.z.toFixed(2)}));
+/* 沿外圈扫一段模型色光带：切模型/回答落地时各扫一次 */
+function ringWave(i){
+  if (!glOK || !arcWaves.length) return;
+  const m = slotModel(i), col = (m && m.color) ? m.color : '#4de8ff';
+  const w = arcWaves.find(q => q.t > 2.1) || arcWaves[0];
+  w.t = 0;
+  // 从该扇区位置起扫：光带读起来是「从这个模型出发绕一圈」，而不是随机起点
+  w.a0 = (i >= 1 && AG[i] && spin) ? secAng(i) : Math.random() * TAU;
+  w.m.material.color.set(col); w.m.material.opacity = .85; w.m.visible = true;
+}
 host.__chatFx = {
   setState(s){ chatMode = (s === 'thinking' || s === 'listening' || s === 'speaking') ? s : 'idle'; },
   setLevels(arr){ if(!arr) return; for(let s=0;s<NSEG;s++) speakTarget[s]=clamp(Number(arr[s])||0,0,1); },
@@ -1666,7 +1710,9 @@ host.__chatFx = {
   setTheme(hex){ setThemeHex(hex); },
   setModels(list){ slotModels = (list || []).slice(0, NCL - 1); },
   setUsage(u){ slotUsage = u || {}; },
-  select(key){ selKey = key; const i = slotModels.findIndex(m => m && m.key === key) + 1; if (i >= 1) strikeModel(i); },
+  select(key, align){ selKey = key; const i = slotModels.findIndex(m => m && m.key === key) + 1;
+    if (i >= 1) { strikeModel(i); if (align) alignToModel(i); }
+    ringWave(i >= 1 ? i : 0); },
   node(ai, colHex){
     const a = AG[ai]; if (!a) return;
     a.flash = 1; a.hitT = 1.2;
@@ -2071,7 +2117,7 @@ requestAnimationFrame(frame);
     selectedKey=key;
     if(modelSel.value!==key) modelSel.value=key;
     if(modelColor[key]) applyTheme(modelColor[key]);
-    var f=fx(); if(f&&f.select) f.select(key);
+    var f=fx(); if(f&&f.select) f.select(key, true);
     refreshTrigger();
   }
 
@@ -2413,7 +2459,7 @@ requestAnimationFrame(frame);
         if(!autoMode){ selectedKey=dispatched; modelSel.value=dispatched; refreshTrigger(); }
         if(data&&data.color) applyTheme(data.color);
         applyNode(dispatched, modelColor[dispatched]);
-        var f2=fx(); if(f2&&f2.select) f2.select(dispatched);
+        var f2=fx(); if(f2&&f2.select) f2.select(dispatched, true);
         fetchUsage();
         if(f){ f.setState('idle'); f.pulse(); }
         speak(reply);
