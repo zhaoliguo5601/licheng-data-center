@@ -1363,7 +1363,7 @@ function updateScene(dt){
     themeCur.lerp(themeTarget, 1 - Math.exp(-dt * 3));
   }
   // 对话互动：思考中提升能量系数并在神经团之间打脉冲，回复后回落
-  const chatTarget = (chatMode === 'thinking' || chatMode === 'listening' || chatMode === 'speaking') ? 1 : 0;
+  const chatTarget = chatMode === 'speaking' ? .18 : (chatMode === 'thinking' || chatMode === 'listening') ? 1 : 0;
   chatBoost += (chatTarget - chatBoost) * (1 - Math.exp(-dt * (chatTarget ? 5 : 1.4)));
   // 播报强度：speaking 快速拉起，结束后缓慢回落；72 段电平平滑跟随目标值，非播报态目标值衰减到 0
   const spkTarget = (chatMode === 'speaking' || musicOn) ? 1 : 0;
@@ -1451,7 +1451,7 @@ function updateScene(dt){
   for (let s = 0; s < NSEG; s++) segFlash[s] *= Math.exp(-dt * 3.2);
   hits.forEach(h => { if (!h.s.visible) return; h.t += dt; const k = h.t / .6; if (k >= 1) { h.s.visible = false; return; } h.s.scale.setScalar(.12 + .5 * k); h.s.material.opacity = 1 - k; });
   if (themeCur) coreSpr.material.color.copy(themeCur);
-  coreSpr.material.opacity = .1 + AF[0] * .14 + boost * .05 + chatBoost * .13 + breathe * .12;
+  coreSpr.material.opacity = .1 + AF[0] * .14 + boost * .05 + chatBoost * .02 + breathe * .12;
   chanSpr.forEach((s, j) => { const f = chanFlash[j]; s.material.opacity = f; s.scale.setScalar(.12 + .55 * f); });
   scans.forEach(s => { if (!s.m.visible) return; s.t += dt; const k = s.t / 1.2; if (k >= 1) { s.m.visible = false; return; } if (themeCur) s.m.material.color.copy(themeCur); s.m.scale.setScalar(.07 + .38 * k); s.m.material.opacity = (1 - k) * .9; s.m.lookAt(camera.position); });
   // 光带：0.9 秒扫过约 330°，颜色即模型色
@@ -1466,7 +1466,7 @@ function updateScene(dt){
   if (brainLines && u) {
     let lv = 0; for (let s2 = 0; s2 < NSEG; s2++) lv += speakLevels[s2];
     lv = (lv / NSEG) * speakGain;
-    u.uGain.value *= 1 + lv * .65;
+    u.uGain.value *= 1 + lv * .06;
   }
   streaks.material.uniforms.uTime.value = animT; streaks.material.uniforms.uBoost.value = boost + chatBoost + breathe * .35;
   dust.rotation.y = animT * .004; dust.rotation.x = animT * .002;
@@ -1709,7 +1709,7 @@ host.__chatFx = {
   setLevels(arr){ if(!arr) return; for(let s=0;s<NSEG;s++) speakTarget[s]=clamp(Number(arr[s])||0,0,1); },
   setMusic(on){ musicOn = !!on; if(!on){ for(let s=0;s<NSEG;s++) speakTarget[s]=0; } },
   dbgSpeak(){ return { on: musicOn, gain: +speakGain.toFixed(3), lv: Array.from(speakLevels).slice(0,8).map(v=>+v.toFixed(3)) }; },
-  pulse(){ boost = Math.min(1.4, boost + .3); },
+  pulse(){ boost = Math.min(1.4, boost + .1); },
   setTheme(hex){ setThemeHex(hex); },
   setModels(list){ slotModels = (list || []).slice(0, NCL - 1); },
   setUsage(u){ slotUsage = u || {}; },
@@ -2037,7 +2037,8 @@ requestAnimationFrame(frame);
       if(mean/RING_SEGS<.05){ var sim=simSpeakLevels(performance.now()/1000); for(s=0;s<RING_SEGS;s++) real[s]=Math.max(real[s],sim[s]*.55); }
       arr=real;
     } else {
-      arr=simSpeakLevels(performance.now()/1000);
+      var sim=simSpeakLevels(performance.now()/1000);
+      arr=sim.map(function(v){ return v*.34; });
     }
     if(f&&f.setLevels) f.setLevels(arr);
     speakRaf=requestAnimationFrame(pumpSpeakLevels);
