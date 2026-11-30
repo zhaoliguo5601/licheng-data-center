@@ -2392,12 +2392,15 @@ requestAnimationFrame(frame);
     var d=brandDot(); if(d) d.classList.toggle('busy', !!mode && mode!=='idle');
   }
 
-  /* TTS 播报：Worker 聚合返回完整 mp3 base64；失败静默回待命，不打断对话 */
+  /* TTS 播报：Worker 聚合返回完整 mp3 base64；失败重试一次，仍失败用系统 TTS 兜底 */
   function speak(text){
-    var t=(text||'').trim().slice(0,500);
+    var t=String(text||'').replace(/```[\s\S]*?```/g,' 代码略。 ').replace(/[*#`>_~]/g,'').replace(/\s+/g,' ').trim().slice(0,500);
     if(!t) return;
     if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl=null; }
     stopSpeakLevels();
+    speakTry(t, 0);
+  }
+  function speakTry(t, round){
     apiPost('/api/tts',{text:t}, 26000)
       .then(function(d){
         if(!d||!d.audio){ setStatus('待命','idle'); return; }
@@ -2415,7 +2418,21 @@ requestAnimationFrame(frame);
         audioEl.onerror=function(){ cleanup(); if(!working) setStatus('待命','idle'); };
         audioEl.play().catch(function(){ cleanup(); if(!working) setStatus('待命','idle'); });
       })
-      .catch(function(){ if(!working) setStatus('待命','idle'); });
+      .catch(function(){
+        if(round < 1){ setTimeout(function(){ speakTry(t, 1); }, 500); return; }
+        try{
+          if(window.speechSynthesis && window.SpeechSynthesisUtterance){
+            var u=new SpeechSynthesisUtterance(t.slice(0,200));
+            u.lang='zh-CN'; u.rate=1.02;
+            setStatus('播报中…','speaking'); fxSetState('speaking');
+            u.onend=function(){ fxSetState('idle'); if(!working) setStatus('待命','idle'); };
+            u.onerror=function(){ fxSetState('idle'); if(!working) setStatus('待命','idle'); };
+            window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+            return;
+          }
+        }catch(e){}
+        if(!working) setStatus('待命','idle');
+      });
   }
 
   function isOpenCommand(text){
