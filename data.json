@@ -115,7 +115,7 @@
     }
   },
   "updated": "2026-11-29",
-  "genAt": "12-02 06:30",
+  "genAt": "12-02 06:37",
   "meters": [
     {
       "name": "*凌志",
@@ -256,7 +256,7 @@
     }
   ],
   "unicom": {
-    "updated": "2026-12-02 06:30:58",
+    "updated": "2026-12-02 06:37:56",
     "items": [
       {
         "no": "132****5601",
@@ -268,7 +268,7 @@
         "smsUsed": 0,
         "smsRemain": 0,
         "status": "ok",
-        "note": "APP端抓取(2026-12-02 06:29:00)：中控手机 com.sinovatech.unicom.ui 首页；页面数据时间 2026/12/02 06:28；APP 首页只给剩余量，未给套餐总量，进度条不臆算",
+        "note": "APP端抓取(2026-12-02 06:37:56)：中控手机 com.sinovatech.unicom.ui 首页；页面数据时间 2026/12/02 06:37；APP 首页只给剩余量，未给套餐总量，进度条不臆算",
         "voiceRemain": "30分钟",
         "feeRemain": "5.65元"
       },
@@ -294,7 +294,7 @@
         "smsUsed": 0,
         "smsRemain": 0,
         "status": "ok",
-        "note": "APP端抓取(2026-12-02 06:30:58)：中控手机 com.sinovatech.unicom.ui 首页；页面数据时间 2026/12/02 06:30；APP 首页只给剩余量，未给套餐总量，进度条不臆算",
+        "note": "APP端抓取(2026-12-02 06:37:56)：中控手机 com.sinovatech.unicom.ui 首页；页面数据时间 2026/12/02 06:37；APP 首页只给剩余量，未给套餐总量，进度条不臆算",
         "voiceRemain": "1000分钟",
         "feeRemain": "71.57元"
       }
@@ -368,7 +368,7 @@
       }
     ]
   },
-  "capturedAt": "2026-12-02 06:30:58",
+  "capturedAt": "2026-12-02 06:37:56",
   "jd": {
     "source": "browser_session",
     "updated": "2026-11-29 21:41",
