@@ -472,9 +472,9 @@
  "driveFiles": 89504,
  "driveBytes": 1123314740614.0,
  "tfb": {
-  "source": "browser_session",
-  "account": "乐邦cheng",
-  "updated": "2026-11-29 21:43",
+  "source": "app_adb",
+  "account": "立橙货运",
+  "updated": "2026-12-02 07:10",
   "rebate": {
    "total": 470.49,
    "tracking": 1,
@@ -489,7 +489,7 @@
    "paidOut": 63.9
   },
   "points": {
-   "available": 35,
+   "available": 49,
    "expire": {
     "points": 5,
     "date": "2027-01-01"
@@ -502,12 +502,13 @@
    ]
   },
   "sign": {
-   "date": "2026-11-29",
+   "date": "2026-12-02",
    "done": true,
-   "gain": 3,
-   "streak": 6,
-   "from": 32,
-   "to": 35
+   "gain": 10,
+   "streak": 1,
+   "from": 39,
+   "to": 49,
+   "monthDays": 1
   },
   "loginState": "ok",
   "signNote": null
@@ -818,5 +819,6 @@
   "note": "Kimi / 智谱 / DeepSeek 保留开通，仅消耗免费额度，用完自动暂停；站内后端只用豆包 6 个模型。",
   "source": "open.volcengineapi.com · 只读子用户 lcdc-dash"
  },
- "jdUpdated": "2026-12-02 07:12"
+ "jdUpdated": "2026-12-02 07:12",
+ "tfbUpdated": "2026-12-02 07:10"
 }
