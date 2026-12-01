@@ -429,10 +429,10 @@
  "capturedAt": "2026-12-02 06:37:56",
  "jd": {
   "source": "app_adb",
-  "updated": "2026-12-02 07:12",
+  "updated": "2026-12-02 07:36",
   "walletBalance": 0.0,
   "giftCard": 0.0,
-  "beans": 4316,
+  "beans": 4317,
   "coupon": 3,
   "orders": {
    "waitPay": 0,
@@ -489,9 +489,9 @@
    "done": true,
    "beanGain": 1,
    "browseTask": {
-    "done": true,
-    "beanGain": 3,
-    "items": 2
+    "done": false,
+    "beanGain": 0,
+    "items": 0
    }
   },
   "account": "zg9885c7jril30",
@@ -877,7 +877,7 @@
   "note": "Kimi / 智谱 / DeepSeek 保留开通，仅消耗免费额度，用完自动暂停；站内后端只用豆包 6 个模型。",
   "source": "open.volcengineapi.com · 只读子用户 lcdc-dash"
  },
- "jdUpdated": "2026-12-02 07:12",
+ "jdUpdated": "2026-12-02 07:36",
  "tfbUpdated": "2026-12-02 07:10",
  "metersUpdated": "2026-12-02 07:19",
  "sgcc": {
