@@ -1,12 +1,12 @@
 {
-  "versionCode": 73,
-  "versionName": "2.1.34",
-  "changelog": "下线北京镜像下载链路，下载只走CF与GitHub",
+  "versionCode": 92,
+  "versionName": "2.1.53",
+  "changelog": "取消自动降清晰度：3D星环始终按设备满像素比渲染，优先保清晰度与质感；自动播放被浏览器拦时不再反复降档；切歌即刻刷新封面",
   "apkUrl": "https://lcdc.pages.dev/apk/licheng-datacenter.apk",
   "apkUrlBackup": "",
   "force": false,
   "note": "发新版时：versionCode 必须递增；apkUrl 指向新 APK 主地址；apkUrlBackup 为备用线路快照地址（可留空）；APP 启动时比对本机 versionCode，有新版弹出更新提示。",
-  "size": 5446078,
-  "md5": "58e0606f28b7507eaa17c891d8960c42",
-  "apkUrlGh": "https://github.com/zhaoliguo5601/licheng-data-center/releases/download/v2.1.34/licheng-datacenter-v2.1.34.apk"
+  "size": 5832284,
+  "md5": "d682f42cea883115acaf713697a9a37d",
+  "apkUrlGh": "https://github.com/zhaoliguo5601/licheng-data-center/releases/download/v2.1.53/licheng-datacenter-v2.1.53.apk"
 }

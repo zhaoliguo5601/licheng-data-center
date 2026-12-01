@@ -1,12 +1,46 @@
 {
- "aliyun": {
-  "updated": "2026-11-29 22:14",
-  "instances": [
-   {
+  "aliyun": {
+    "updated": "2026-11-29 22:14",
+    "instances": [
+      {
+        "instanceId": "i-2ze519nh00d4m0gulmnz",
+        "instanceName": "iZ00d4m0gulmnzZ",
+        "region": "华北2（北京）",
+        "regionId": "cn-beijing",
+        "status": "Running",
+        "chargeType": "按量付费",
+        "spec": "ecs.e-c1m4.large · 2核8G",
+        "cpuCount": 2,
+        "memGb": 8.0,
+        "os": "Windows Server  2022 数据中心版 64位中文版",
+        "publicIp": "101.200.229.90",
+        "privateIp": "172.25.234.150",
+        "created": "2026-11-27T06:01Z",
+        "cpu": 33.2,
+        "mem": 29.8,
+        "disk": 52.0
+      }
+    ],
+    "rules": [
+      {
+        "name": "CPU 高负载",
+        "threshold": ">85%",
+        "period": "连续15分钟"
+      },
+      {
+        "name": "内存占用过高",
+        "threshold": ">97%",
+        "period": "连续15分钟"
+      },
+      {
+        "name": "磁盘占用过高",
+        "threshold": ">85%",
+        "period": "连续15分钟"
+      }
+    ],
     "instanceId": "i-2ze519nh00d4m0gulmnz",
     "instanceName": "iZ00d4m0gulmnzZ",
     "region": "华北2（北京）",
-    "regionId": "cn-beijing",
     "status": "Running",
     "chargeType": "按量付费",
     "spec": "ecs.e-c1m4.large · 2核8G",
@@ -18,800 +52,768 @@
     "created": "2026-11-27T06:01Z",
     "cpu": 33.2,
     "mem": 29.8,
-    "disk": 52.0
-   }
-  ],
-  "rules": [
-   {
-    "name": "CPU 高负载",
-    "threshold": ">85%",
-    "period": "连续15分钟"
-   },
-   {
-    "name": "内存占用过高",
-    "threshold": ">97%",
-    "period": "连续15分钟"
-   },
-   {
-    "name": "磁盘占用过高",
-    "threshold": ">85%",
-    "period": "连续15分钟"
-   }
-  ],
-  "instanceId": "i-2ze519nh00d4m0gulmnz",
-  "instanceName": "iZ00d4m0gulmnzZ",
-  "region": "华北2（北京）",
-  "status": "Running",
-  "chargeType": "按量付费",
-  "spec": "ecs.e-c1m4.large · 2核8G",
-  "cpuCount": 2,
-  "memGb": 8.0,
-  "os": "Windows Server  2022 数据中心版 64位中文版",
-  "publicIp": "101.200.229.90",
-  "privateIp": "172.25.234.150",
-  "created": "2026-11-27T06:01Z",
-  "cpu": 33.2,
-  "mem": 29.8,
-  "disk": 52.0,
-  "count": 1,
-  "cost": {
-   "month": "2026-11",
-   "period": "2026-11-01 至 2026-11-30",
-   "payable": 1.09,
-   "catalog": 354.19,
-   "deducted": 353.1,
-   "items": [
-    {
-     "name": "节省计划",
-     "catalog": 300.0,
-     "payable": 0.0,
-     "note": ""
+    "disk": 52.0,
+    "count": 1,
+    "cost": {
+      "month": "2026-11",
+      "period": "2026-11-01 至 2026-11-30",
+      "payable": 1.09,
+      "catalog": 354.19,
+      "deducted": 353.1,
+      "items": [
+        {
+          "name": "节省计划",
+          "catalog": 300.0,
+          "payable": 0.0,
+          "note": ""
+        },
+        {
+          "name": "云服务器 ECS",
+          "catalog": 53.0989,
+          "payable": 0.0,
+          "note": "按量付费 · 1 台"
+        },
+        {
+          "name": "函数计算",
+          "catalog": 1.078,
+          "payable": 1.078,
+          "note": "立橙 chat 接口"
+        },
+        {
+          "name": "大模型服务平台百炼",
+          "catalog": 0.0131,
+          "payable": 0.0131,
+          "note": "问答调用"
+        },
+        {
+          "name": "表格存储",
+          "catalog": 0.0034,
+          "payable": 0.0034,
+          "note": "KV 落库"
+        }
+      ],
+      "source": "BssOpenApi · 实时"
     },
-    {
-     "name": "云服务器 ECS",
-     "catalog": 53.0989,
-     "payable": 0.0,
-     "note": "按量付费 · 1 台"
+    "costUpdated": "2026-11-29 22:14",
+    "trial": {
+      "quota": 300,
+      "used": 43.476,
+      "leftPct": 85.5,
+      "product": "ECS 节省计划免费试用",
+      "start": "2026-11-19 12:00",
+      "end": "2027-02-19 12:00"
     },
-    {
-     "name": "函数计算",
-     "catalog": 1.078,
-     "payable": 1.078,
-     "note": "立橙 chat 接口"
-    },
-    {
-     "name": "大模型服务平台百炼",
-     "catalog": 0.0131,
-     "payable": 0.0131,
-     "note": "问答调用"
-    },
-    {
-     "name": "表格存储",
-     "catalog": 0.0034,
-     "payable": 0.0034,
-     "note": "KV 落库"
+    "traffic": {
+      "cn": {
+        "used": 11.712,
+        "limit": 20
+      },
+      "oversea": {
+        "used": 0,
+        "limit": 200
+      }
     }
-   ],
-   "source": "BssOpenApi · 实时"
   },
-  "costUpdated": "2026-11-29 22:14",
-  "trial": {
-   "quota": 300,
-   "used": 43.476,
-   "leftPct": 85.5,
-   "product": "ECS 节省计划免费试用",
-   "start": "2026-11-19 12:00",
-   "end": "2027-02-19 12:00"
-  },
-  "traffic": {
-   "cn": {
-    "used": 11.712,
-    "limit": 20
-   },
-   "oversea": {
-    "used": 0,
-    "limit": 200
-   }
-  }
- },
- "updated": "2026-11-29",
- "genAt": "11-29 22:14",
- "meters": [
-  {
-   "name": "*凌志",
-   "no": "3700272293458",
-   "balance": -374.7,
-   "day": 33.48,
-   "avg6": 47.2,
-   "yearKwh": 3738,
-   "yearFee": 2089.72,
-   "status": "neg",
-   "sum6": 283.19
-  },
-  {
-   "name": "*立国",
-   "no": "3750037351078",
-   "balance": 47.25,
-   "day": 0.25,
-   "avg6": 0.28,
-   "yearKwh": 167,
-   "yearFee": 91.34,
-   "status": "ok",
-   "sum6": 1.71
-  }
- ],
- "drives": [
-  {
-   "name": "百度网盘",
-   "key": "baidu",
-   "color": "#3b82f6",
-   "ico": "百",
-   "files": 51802,
-   "bytes": 173105439243,
-   "gb": 161.22,
-   "pct": 15.4
-  },
-  {
-   "name": "阿里云盘",
-   "key": "ali",
-   "color": "#ffb347",
-   "ico": "阿",
-   "files": 19077,
-   "bytes": 843590826561,
-   "gb": 785.66,
-   "pct": 75.1
-  },
-  {
-   "name": "123云盘",
-   "key": "pan123",
-   "color": "#f5567b",
-   "ico": "1",
-   "files": 737,
-   "bytes": 18949019028,
-   "gb": 17.65,
-   "pct": 1.7
-  },
-  {
-   "name": "联通云盘",
-   "key": "wopan",
-   "color": "#22ff9c",
-   "ico": "联",
-   "files": 17888,
-   "bytes": 87669455782,
-   "gb": 81.65,
-   "pct": 7.8
-  }
- ],
- "tasks": [
-  {
-   "name": "国网两户台账·日采集",
-   "status": "ok",
-   "pct": 100
-  },
-  {
-   "name": "云盘清单扫描核对",
-   "status": "ok",
-   "pct": 100
-  },
-  {
-   "name": "驾驶舱数据重算",
-   "status": "ok",
-   "pct": 100
-  },
-  {
-   "name": "京东每日签到",
-   "status": "ok",
-   "pct": 100
-  },
-  {
-   "name": "淘粉吧好评任务",
-   "status": "none",
-   "pct": 0
-  },
-  {
-   "name": "红手指云机待开通",
-   "status": "wait",
-   "pct": 0
-  },
-  {
-   "name": "大华摄像头待接入",
-   "status": "wait",
-   "pct": 0
-  }
- ],
- "signs": [
-  {
-   "t": "京东",
-   "r": "已签到 +18 京豆（京豆 170）"
-  },
-  {
-   "t": "淘粉吧",
-   "r": "已签到 +3 积分（余额 35）"
-  }
- ],
- "heat": [
-  {
-   "d": "11-19",
-   "v": 20.4
-  },
-  {
-   "d": "11-22",
-   "v": 72.6
-  },
-  {
-   "d": "11-24",
-   "v": 52.77
-  },
-  {
-   "d": "11-26",
-   "v": 50.01
-  },
-  {
-   "d": "11-27",
-   "v": 33.3
-  },
-  {
-   "d": "11-29",
-   "v": 33.73
-  }
- ],
- "unicom": {
-  "updated": "2026-11-29 17:39:53",
-  "items": [
-   {
-    "no": "132****5601",
-    "plan": "4G全国流量王8元套餐",
-    "flowTotal": "400MB",
-    "flowUsed": "0MB",
-    "flowRemain": "400MB",
-    "smsUsed": 0,
-    "smsRemain": 0,
-    "status": "ok",
-    "note": "通用流量200MB当月+200MB上月结转=400MB；语音共30分钟已用30+套外6分钟、剩余0分钟；短信0条。流量/",
-    "updated": "2026-11-29 17:39:53"
-   },
-   {
-    "no": "132****5602",
-    "plan": "",
-    "flowTotal": "",
-    "flowUsed": "",
-    "flowRemain": "",
-    "smsUsed": 0,
-    "smsRemain": 0,
-    "status": "wait",
-    "note": "登录态失效待重新登录：余量查询页提示“登录信息异常，暂无法为您服务，请重新登录或稍后再试~”，门户首页亦显示“欢迎来到中",
-    "updated": "2026-11-26 18:14:05"
-   },
-   {
-    "no": "132****5605",
-    "plan": "联通智家全屋光宽带99元-套内5G主卡（首月按天折算）",
-    "flowTotal": "96.32GB",
-    "flowUsed": "40.55GB",
-    "flowRemain": "55.77GB",
-    "smsUsed": 0,
-    "smsRemain": 0,
-    "status": "ok",
-    "note": "共享含结转50GB当月+46.32GB结转=96.32GB；语音共1000分钟已用788、剩余212；短信0条；另有联通",
-    "updated": "2026-11-29 17:39:53"
-   }
-  ]
- },
- "github": {
-  "repo": "licheng-data-center",
-  "owner": "zhaoliguo5601",
-  "private": true,
-  "branch": "main",
-  "language": "Python",
-  "files": 87,
-  "commits": 220,
-  "branches": 3,
-  "stars": 0,
-  "forks": 0,
-  "url": "https://github.com/zhaoliguo5601/licheng-data-center",
-  "updated": "11-29 22:14",
-  "types": [
-   {
-    "name": "Python",
-    "count": 13,
-    "color": "#3b82f6"
-   },
-   {
-    "name": "Shell",
-    "count": 3,
-    "color": "#22ff9c"
-   },
-   {
-    "name": "HTML",
-    "count": 2,
-    "color": "#ffb347"
-   },
-   {
-    "name": "文档/配置",
-    "count": 5,
-    "color": "#a855f7"
-   }
-  ],
-  "recent": [
-   {
-    "sha": "c898ae5",
-    "msg": "data: 修正ECS账单备注为1台（杭州机已释放）",
-    "time": "11-29 19:08"
-   },
-   {
-    "sha": "32de405",
-    "msg": "data: 2026-11-29 19:07 刷新阿里云ECS（剔除已释放杭州机，北京机实况+本月账单）",
-    "time": "11-29 19:07"
-   },
-   {
-    "sha": "812d2bd",
-    "msg": "data: 2026-11-28 23:46 自动刷新快照",
-    "time": "11-28 23:46"
-   },
-   {
-    "sha": "947485b",
-    "msg": "chore(secrets): 百炼备用通道密钥加密留档（ops_backup.key 加密，明文不入库）",
-    "time": "11-28 10:27"
-   },
-   {
-    "sha": "bb217b6",
-    "msg": "chore: 火山恢复后移除百炼备用通道（前端回直连、Worker 下线）",
-    "time": "11-28 10:15"
-   },
-   {
-    "sha": "a56c307",
-    "msg": "feat(ai): 百炼通道优先、火山降为备用（对话 0.9s 级）",
-    "time": "11-28 08:46"
-   }
-  ]
- },
- "capturedAt": "2026-11-29 22:14:59",
- "jd": {
-  "source": "browser_session",
-  "updated": "2026-11-29 21:41",
-  "walletBalance": 0.0,
-  "giftCard": 0.0,
-  "beans": 170,
-  "coupon": 3,
-  "orders": {
-   "waitPay": 0,
-   "waitReceive": 0,
-   "waitComment": 0,
-   "afterSale": 0,
-   "count": 3,
-   "window": "近3个月",
-   "totalPaid": 1.0,
-   "byStatus": {
-    "waitPay": 0,
-    "waitReceive": 0,
-    "waitComment": 0,
-    "afterSale": 0
-   },
-   "list": [
+  "updated": "2026-11-29",
+  "genAt": "12-02 06:15",
+  "meters": [
     {
-     "time": "2026-10-28 17:14:40",
-     "orderId": "3665410005722334",
-     "shop": "京喜自营官方店",
-     "status": "已完成",
-     "items": [
-      "水龙头防溅头加长延伸起泡器厨房自来水花洒节水可旋转过滤喷头嘴 蓝色+粉色丨麦饭石过滤"
-     ],
-     "amount": 1.0,
-     "logistics": "您的订单已由【本人签收】。如有疑问您可以联系配送员【李峰，18806413600】确认。感谢您在京东购物，欢迎再次光临。【物流问题请致电专属热线950616，可更快解决（不需要联系商家或平台哦）】"
+      "name": "*凌志",
+      "no": "3700272293458",
+      "balance": -374.7,
+      "day": 33.48,
+      "avg6": 47.2,
+      "yearKwh": 3738,
+      "yearFee": 2089.72,
+      "status": "neg",
+      "sum6": 283.19
     },
     {
-     "time": "2026-10-28 17:11:11",
-     "orderId": "3665410005723041",
-     "shop": "京喜自营官方店",
-     "status": "已取消",
-     "items": [
-      "水龙头防溅头加长延伸起泡器厨房自来水花洒节水可旋转过滤喷头嘴 随机色2个"
-     ],
-     "amount": 1.79,
-     "logistics": null
-    },
-    {
-     "time": "2026-10-28 16:57:58",
-     "orderId": "3665410016396702",
-     "shop": "提居旗舰店",
-     "status": "已取消",
-     "items": [
-      "提居办公室钢架异形办公桌椅子组合套装简约现代36三六人职员工位卡座 定制办公配件"
-     ],
-     "amount": 8.0,
-     "logistics": null
+      "name": "*立国",
+      "no": "3750037351078",
+      "balance": 47.25,
+      "day": 0.25,
+      "avg6": 0.28,
+      "yearKwh": 167,
+      "yearFee": 91.34,
+      "status": "ok",
+      "sum6": 1.71
     }
-   ]
-  },
-  "checkin": {
-   "done": true,
-   "state": "已签到",
-   "tasks": [],
-   "date": "2026-11-29",
-   "gain": 18,
-   "streak": 5,
-   "note": "03:57 网页端签到 +15 京豆（天天签到），京豆 94→109；11-25 已签 +18，连签 2 天",
-   "lastPrev": "2026-11-28 网页端天天签到领京豆 +15"
-  },
-  "account": "zg9885c7jril30",
-  "loginState": "ok",
-  "beansCash": 1.7,
-  "baitiao": "去开通",
-  "beanRecords": [
-   {
-    "name": "网页端天天签到领京豆",
-    "time": "2026-11-29 21:41:39",
-    "delta": 18
-   },
-   {
-    "name": "网页端天天签到领京豆",
-    "time": "2026-11-28 21:42:28",
-    "delta": 15
-   },
-   {
-    "name": "网页端天天签到领京豆",
-    "time": "2026-11-27 21:41:27",
-    "delta": 28
-   },
-   {
-    "name": "网页端天天签到领京豆",
-    "time": "2026-11-26 03:57:22",
-    "delta": 15
-   },
-   {
-    "name": "网页端天天签到领京豆",
-    "time": "2026-11-25 21:47:19",
-    "delta": 18
-   }
-  ]
- },
- "drivesUpdated": "2026-11-29 21:40:41",
- "driveFiles": 89504,
- "driveBytes": 1123314740614.0,
- "tfb": {
-  "source": "browser_session",
-  "account": "乐邦cheng",
-  "updated": "2026-11-29 21:43",
-  "rebate": {
-   "total": 470.49,
-   "tracking": 1,
-   "pending": 1,
-   "paid": 1,
-   "last": {
-    "name": "60D高密度沙发海绵垫定做加厚加硬实木红木椅子垫卡座屁股垫定制",
-    "amount": 5.0,
-    "arrive": "2026-10-31"
-   },
-   "pendingAmount": 0.0,
-   "paidOut": 63.9
-  },
-  "points": {
-   "available": 35,
-   "expire": {
-    "points": 5,
-    "date": "2027-01-01"
-   },
-   "redeemDenoms": [
-    0.1,
-    1.0,
-    5.0,
-    10.0
-   ]
-  },
-  "sign": {
-   "date": "2026-11-29",
-   "done": true,
-   "gain": 3,
-   "streak": 6,
-   "from": 32,
-   "to": 35
-  },
-  "loginState": "ok",
-  "signNote": null
- },
- "kuaidi": {
-  "updated": "2026-11-29 21:45",
-  "source": "jd_order_page",
-  "numbers": [
-   {
-    "who": "赵立国",
-    "no": "132****5601"
-   },
-   {
-    "who": "赵立国",
-    "no": "132****5602"
-   },
-   {
-    "who": "赵立国",
-    "no": "132****5605"
-   },
-   {
-    "who": "赵凌志",
-    "no": "139****8534"
-   },
-   {
-    "who": "孙甲花",
-    "no": "135****7470"
-   }
   ],
-  "parcels": [
-   {
-    "no": "JDVB71711044988",
-    "who": "赵立国",
-    "carrier": "京东快递",
-    "status": "已签收",
-    "orderNo": "3665410005722334",
-    "shop": "京喜自营官方店",
-    "amount": 1.0,
-    "lastTime": "2026-10-31 15:57:12",
-    "lastDesc": "本人签收（济南仲宫站派送，快递员李峰）"
-   }
+  "drives": [
+    {
+      "name": "百度网盘",
+      "key": "baidu",
+      "color": "#3b82f6",
+      "ico": "百",
+      "files": 51802,
+      "bytes": 173105439243,
+      "gb": 161.22,
+      "pct": 15.4
+    },
+    {
+      "name": "阿里云盘",
+      "key": "ali",
+      "color": "#ffb347",
+      "ico": "阿",
+      "files": 19077,
+      "bytes": 843590826561,
+      "gb": 785.66,
+      "pct": 75.1
+    },
+    {
+      "name": "123云盘",
+      "key": "pan123",
+      "color": "#f5567b",
+      "ico": "1",
+      "files": 737,
+      "bytes": 18949019028,
+      "gb": 17.65,
+      "pct": 1.7
+    },
+    {
+      "name": "联通云盘",
+      "key": "wopan",
+      "color": "#22ff9c",
+      "ico": "联",
+      "files": 17888,
+      "bytes": 87669455782,
+      "gb": 81.65,
+      "pct": 7.8
+    }
   ],
-  "stats": {
-   "numbers": 5,
-   "parcels": 1,
-   "transit": 0,
-   "signed": 1,
-   "people": 3
+  "tasks": [
+    {
+      "name": "国网两户台账·日采集",
+      "status": "ok",
+      "pct": 100
+    },
+    {
+      "name": "云盘清单扫描核对",
+      "status": "ok",
+      "pct": 100
+    },
+    {
+      "name": "驾驶舱数据重算",
+      "status": "ok",
+      "pct": 100
+    },
+    {
+      "name": "京东每日签到",
+      "status": "ok",
+      "pct": 100
+    },
+    {
+      "name": "淘粉吧好评任务",
+      "status": "none",
+      "pct": 0
+    },
+    {
+      "name": "红手指云机待开通",
+      "status": "wait",
+      "pct": 0
+    },
+    {
+      "name": "大华摄像头待接入",
+      "status": "wait",
+      "pct": 0
+    }
+  ],
+  "signs": [
+    {
+      "t": "京东",
+      "r": "已签到 +18 京豆（京豆 170）"
+    },
+    {
+      "t": "淘粉吧",
+      "r": "已签到 +3 积分（余额 35）"
+    }
+  ],
+  "heat": [
+    {
+      "d": "11-19",
+      "v": 20.4
+    },
+    {
+      "d": "11-22",
+      "v": 72.6
+    },
+    {
+      "d": "11-24",
+      "v": 52.77
+    },
+    {
+      "d": "11-26",
+      "v": 50.01
+    },
+    {
+      "d": "11-27",
+      "v": 33.3
+    },
+    {
+      "d": "11-29",
+      "v": 33.73
+    }
+  ],
+  "unicom": {
+    "updated": "2026-12-02 06:15:10",
+    "items": [
+      {
+        "no": "132****5601",
+        "plan": "",
+        "flowTotal": "",
+        "flowUsed": "",
+        "flowRemain": "",
+        "usedPct": 0.0,
+        "smsUsed": 0,
+        "smsRemain": 0,
+        "status": "wait",
+        "note": "登录态失效待重新登录(2026-12-01 18:12:37)：余量页提示“登录信息异常，暂无法为您服务，请重新登录或稍后再试~”，门户首页显示“[ 请登录 ]”，确认会话已失效；本次未取到套餐/流量/短信数据，未用0或常识值填充；需在 13256665601 对应浏览器窗口（CDP 127.0.0.1:9231）重新登录后补录。上次成功快照(2026-11-29 17:39)：4G全国流量王8元套餐，流量剩400MB(已用0MB/共400MB)，短信0条/剩0条。"
+      },
+      {
+        "no": "132****5602",
+        "plan": "",
+        "flowTotal": "",
+        "flowUsed": "",
+        "flowRemain": "",
+        "usedPct": 0.0,
+        "smsUsed": 0,
+        "smsRemain": 0,
+        "status": "wait",
+        "note": "登录态失效待重新登录(2026-12-01 18:12:37)：余量页提示“登录信息异常，暂无法为您服务，请重新登录或稍后再试~”，门户首页显示“[ 请登录 ]”，确认会话已失效；本次未取到套餐/流量/短信数据，未用0或常识值填充；需在 13256665602 对应浏览器窗口（CDP 127.0.0.1:9232）重新登录后补录。上次成功快照(2026-11-25 21:25)：4G全国流量王8元套餐，流量剩400MB(已用0MB/共400MB)，短信0条/剩0条。"
+      },
+      {
+        "no": "132****5605",
+        "plan": "联通智家全屋光宽带99元-套内5G主卡",
+        "flowTotal": "",
+        "flowUsed": "",
+        "flowRemain": "98.07GB",
+        "usedPct": 0.0,
+        "smsUsed": 0,
+        "smsRemain": 0,
+        "status": "ok",
+        "note": "APP端抓取(2026-12-02 06:15:10)：中控手机 com.sinovatech.unicom.ui 首页；页面数据时间 2026/12/02 06:15；APP 首页只给剩余量，未给套餐总量，进度条不臆算",
+        "voiceRemain": "1000分钟",
+        "feeRemain": "71.57元"
+      }
+    ]
   },
-  "failedWaybills": [],
-  "note": "京东订单页复核：近3个月3笔（1已完成/2已取消），无新增运单；JDVB71711044988 仍为已签收（订单页原文：您的订单已由【本人签收】…济南仲宫站 李峰）",
-  "loginState": "ok"
- },
- "media": {
-  "updated": "2026-11-27 23:12:19",
-  "total": 2,
-  "fail": 0,
-  "today": 0,
-  "bytes": 21530564,
-  "gb": 0.02,
-  "byPlatform": [
-   {
-    "key": "douyin",
-    "name": "抖音",
-    "count": 2,
+  "github": {
+    "repo": "licheng-data-center",
+    "owner": "zhaoliguo5601",
+    "private": true,
+    "branch": "main",
+    "language": "Python",
+    "files": 87,
+    "commits": 220,
+    "branches": 3,
+    "stars": 0,
+    "forks": 0,
+    "url": "https://github.com/zhaoliguo5601/licheng-data-center",
+    "updated": "11-29 22:14",
+    "types": [
+      {
+        "name": "Python",
+        "count": 13,
+        "color": "#3b82f6"
+      },
+      {
+        "name": "Shell",
+        "count": 3,
+        "color": "#22ff9c"
+      },
+      {
+        "name": "HTML",
+        "count": 2,
+        "color": "#ffb347"
+      },
+      {
+        "name": "文档/配置",
+        "count": 5,
+        "color": "#a855f7"
+      }
+    ],
+    "recent": [
+      {
+        "sha": "c898ae5",
+        "msg": "data: 修正ECS账单备注为1台（杭州机已释放）",
+        "time": "11-29 19:08"
+      },
+      {
+        "sha": "32de405",
+        "msg": "data: 2026-11-29 19:07 刷新阿里云ECS（剔除已释放杭州机，北京机实况+本月账单）",
+        "time": "11-29 19:07"
+      },
+      {
+        "sha": "812d2bd",
+        "msg": "data: 2026-11-28 23:46 自动刷新快照",
+        "time": "11-28 23:46"
+      },
+      {
+        "sha": "947485b",
+        "msg": "chore(secrets): 百炼备用通道密钥加密留档（ops_backup.key 加密，明文不入库）",
+        "time": "11-28 10:27"
+      },
+      {
+        "sha": "bb217b6",
+        "msg": "chore: 火山恢复后移除百炼备用通道（前端回直连、Worker 下线）",
+        "time": "11-28 10:15"
+      },
+      {
+        "sha": "a56c307",
+        "msg": "feat(ai): 百炼通道优先、火山降为备用（对话 0.9s 级）",
+        "time": "11-28 08:46"
+      }
+    ]
+  },
+  "capturedAt": "2026-12-02 06:15:10",
+  "jd": {
+    "source": "browser_session",
+    "updated": "2026-11-29 21:41",
+    "walletBalance": 0.0,
+    "giftCard": 0.0,
+    "beans": 170,
+    "coupon": 3,
+    "orders": {
+      "waitPay": 0,
+      "waitReceive": 0,
+      "waitComment": 0,
+      "afterSale": 0,
+      "count": 3,
+      "window": "近3个月",
+      "totalPaid": 1.0,
+      "byStatus": {
+        "waitPay": 0,
+        "waitReceive": 0,
+        "waitComment": 0,
+        "afterSale": 0
+      },
+      "list": [
+        {
+          "time": "2026-10-28 17:14:40",
+          "orderId": "3665410005722334",
+          "shop": "京喜自营官方店",
+          "status": "已完成",
+          "items": [
+            "水龙头防溅头加长延伸起泡器厨房自来水花洒节水可旋转过滤喷头嘴 蓝色+粉色丨麦饭石过滤"
+          ],
+          "amount": 1.0,
+          "logistics": "您的订单已由【本人签收】。如有疑问您可以联系配送员【李峰，18806413600】确认。感谢您在京东购物，欢迎再次光临。【物流问题请致电专属热线950616，可更快解决（不需要联系商家或平台哦）】"
+        },
+        {
+          "time": "2026-10-28 17:11:11",
+          "orderId": "3665410005723041",
+          "shop": "京喜自营官方店",
+          "status": "已取消",
+          "items": [
+            "水龙头防溅头加长延伸起泡器厨房自来水花洒节水可旋转过滤喷头嘴 随机色2个"
+          ],
+          "amount": 1.79,
+          "logistics": null
+        },
+        {
+          "time": "2026-10-28 16:57:58",
+          "orderId": "3665410016396702",
+          "shop": "提居旗舰店",
+          "status": "已取消",
+          "items": [
+            "提居办公室钢架异形办公桌椅子组合套装简约现代36三六人职员工位卡座 定制办公配件"
+          ],
+          "amount": 8.0,
+          "logistics": null
+        }
+      ]
+    },
+    "checkin": {
+      "done": true,
+      "state": "已签到",
+      "tasks": [],
+      "date": "2026-11-29",
+      "gain": 18,
+      "streak": 5,
+      "note": "03:57 网页端签到 +15 京豆（天天签到），京豆 94→109；11-25 已签 +18，连签 2 天",
+      "lastPrev": "2026-11-28 网页端天天签到领京豆 +15"
+    },
+    "account": "zg9885c7jril30",
+    "loginState": "ok",
+    "beansCash": 1.7,
+    "baitiao": "去开通",
+    "beanRecords": [
+      {
+        "name": "网页端天天签到领京豆",
+        "time": "2026-11-29 21:41:39",
+        "delta": 18
+      },
+      {
+        "name": "网页端天天签到领京豆",
+        "time": "2026-11-28 21:42:28",
+        "delta": 15
+      },
+      {
+        "name": "网页端天天签到领京豆",
+        "time": "2026-11-27 21:41:27",
+        "delta": 28
+      },
+      {
+        "name": "网页端天天签到领京豆",
+        "time": "2026-11-26 03:57:22",
+        "delta": 15
+      },
+      {
+        "name": "网页端天天签到领京豆",
+        "time": "2026-11-25 21:47:19",
+        "delta": 18
+      }
+    ]
+  },
+  "drivesUpdated": "2026-11-29 21:40:41",
+  "driveFiles": 89504,
+  "driveBytes": 1123314740614.0,
+  "tfb": {
+    "source": "browser_session",
+    "account": "乐邦cheng",
+    "updated": "2026-11-29 21:43",
+    "rebate": {
+      "total": 470.49,
+      "tracking": 1,
+      "pending": 1,
+      "paid": 1,
+      "last": {
+        "name": "60D高密度沙发海绵垫定做加厚加硬实木红木椅子垫卡座屁股垫定制",
+        "amount": 5.0,
+        "arrive": "2026-10-31"
+      },
+      "pendingAmount": 0.0,
+      "paidOut": 63.9
+    },
+    "points": {
+      "available": 35,
+      "expire": {
+        "points": 5,
+        "date": "2027-01-01"
+      },
+      "redeemDenoms": [
+        0.1,
+        1.0,
+        5.0,
+        10.0
+      ]
+    },
+    "sign": {
+      "date": "2026-11-29",
+      "done": true,
+      "gain": 3,
+      "streak": 6,
+      "from": 32,
+      "to": 35
+    },
+    "loginState": "ok",
+    "signNote": null
+  },
+  "kuaidi": {
+    "updated": "2026-11-29 21:45",
+    "source": "jd_order_page",
+    "numbers": [
+      {
+        "who": "赵立国",
+        "no": "132****5601"
+      },
+      {
+        "who": "赵立国",
+        "no": "132****5602"
+      },
+      {
+        "who": "赵立国",
+        "no": "132****5605"
+      },
+      {
+        "who": "赵凌志",
+        "no": "139****8534"
+      },
+      {
+        "who": "孙甲花",
+        "no": "135****7470"
+      }
+    ],
+    "parcels": [
+      {
+        "no": "JDVB71711044988",
+        "who": "赵立国",
+        "carrier": "京东快递",
+        "status": "已签收",
+        "orderNo": "3665410005722334",
+        "shop": "京喜自营官方店",
+        "amount": 1.0,
+        "lastTime": "2026-10-31 15:57:12",
+        "lastDesc": "本人签收（济南仲宫站派送，快递员李峰）"
+      }
+    ],
+    "stats": {
+      "numbers": 5,
+      "parcels": 1,
+      "transit": 0,
+      "signed": 1,
+      "people": 3
+    },
+    "failedWaybills": [],
+    "note": "京东订单页复核：近3个月3笔（1已完成/2已取消），无新增运单；JDVB71711044988 仍为已签收（订单页原文：您的订单已由【本人签收】…济南仲宫站 李峰）",
+    "loginState": "ok"
+  },
+  "media": {
+    "updated": "2026-11-27 23:12:19",
+    "total": 2,
+    "fail": 0,
+    "today": 0,
     "bytes": 21530564,
-    "gb": 0.02
-   }
-  ],
-  "byMethod": {
-   "self": 0,
-   "snapany": 2
-  },
-  "snapany": {
-   "balance": 46,
-   "note": "HTTPError: HTTP Error 503: Service Unavailable",
-   "updated": "2026-11-29 22:14"
-  },
-  "recent": [
-   {
-    "time": "11-27 23:12",
-    "platform": "抖音",
-    "author": "小周（薄肌版）",
-    "title": "我这辈子最幸运的事之一，就是认识了埃隆",
-    "size": 160492,
-    "method": "snapany"
-   },
-   {
-    "time": "11-26 08:59",
-    "platform": "抖音",
-    "author": "FredTalk",
-    "title": "本月GitHub九大新神级项目，白嫖87家大模型",
-    "size": 21370072,
-    "method": "snapany"
-   }
-  ]
- },
- "volc": {
-  "updated": "11-30 06:53",
-  "account": {
-   "balance": 4.16,
-   "month": "2026-11",
-   "payable": 0.85,
-   "currency": "CNY"
-  },
-  "cost": {
-   "total": 0.85,
-   "items": [
-    {
-     "name": "语音合成-豆包语音合成模型2.0",
-     "payable": 0.85,
-     "catalog": 0.92,
-     "note": "1 条账单"
+    "gb": 0.02,
+    "byPlatform": [
+      {
+        "key": "douyin",
+        "name": "抖音",
+        "count": 2,
+        "bytes": 21530564,
+        "gb": 0.02
+      }
+    ],
+    "byMethod": {
+      "self": 0,
+      "snapany": 2
     },
-    {
-     "name": "对象存储-资源包",
-     "payable": 0.0,
-     "catalog": 37.14,
-     "note": "1 条账单"
-    }
-   ]
+    "snapany": {
+      "balance": 46,
+      "note": "HTTPError: HTTP Error 503: Service Unavailable",
+      "updated": "2026-11-29 22:14"
+    },
+    "recent": [
+      {
+        "time": "11-27 23:12",
+        "platform": "抖音",
+        "author": "小周（薄肌版）",
+        "title": "我这辈子最幸运的事之一，就是认识了埃隆",
+        "size": 160492,
+        "method": "snapany"
+      },
+      {
+        "time": "11-26 08:59",
+        "platform": "抖音",
+        "author": "FredTalk",
+        "title": "本月GitHub九大新神级项目，白嫖87家大模型",
+        "size": 21370072,
+        "method": "snapany"
+      }
+    ]
   },
-  "mode": "安心体验·免费用量·自动暂停 已开启",
-  "count": 18,
-  "opened": 17,
-  "models": [
-   {
-    "name": "Doubao-Seed-2.1-lite",
-    "vendor": "字节跳动",
-    "status": "已开通",
-    "left": 471786,
-    "quota": 500000,
-    "role": "主用·lite",
-    "leftPct": 94.4,
-    "short": "2.1-lite"
-   },
-   {
-    "name": "Doubao-Seed-2.1-turbo",
-    "vendor": "字节跳动",
-    "status": "已开通",
-    "left": 487388,
-    "quota": 500000,
-    "role": "主用·turbo",
-    "leftPct": 97.5,
-    "short": "2.1-turbo"
-   },
-   {
-    "name": "Doubao-Seed-2.1-pro",
-    "vendor": "字节跳动",
-    "status": "已开通",
-    "left": 495821,
-    "quota": 500000,
-    "role": "主用·pro",
-    "leftPct": 99.2,
-    "short": "2.1-pro"
-   },
-   {
-    "name": "Doubao-Seed-2.0-lite",
-    "vendor": "字节跳动",
-    "status": "已开通",
-    "left": 498542,
-    "quota": 500000,
-    "role": "主用·2.0-lite",
-    "leftPct": 99.7,
-    "short": "2.0-lite"
-   },
-   {
-    "name": "Doubao-Seed-2.0-mini",
-    "vendor": "字节跳动",
-    "status": "已开通",
-    "left": 311369,
-    "quota": 500000,
-    "role": "母AI",
-    "leftPct": 62.3,
-    "short": "2.0-mini"
-   },
-   {
-    "name": "Doubao-Seed-Character",
-    "vendor": "字节跳动",
-    "status": "已开通",
-    "left": 497749,
-    "quota": 500000,
-    "role": "主用·角色",
-    "leftPct": 99.5,
-    "short": "Character"
-   },
-   {
-    "name": "Doubao-Seed-2.0-pro",
-    "vendor": "字节跳动",
-    "status": "已开通",
-    "left": 500000,
-    "quota": 500000,
-    "role": "未接入",
-    "leftPct": 100.0,
-    "short": "2.0-pro"
-   },
-   {
-    "name": "Doubao-Seed-2.0-Code",
-    "vendor": "字节跳动",
-    "status": "已开通",
-    "left": 500000,
-    "quota": 500000,
-    "role": "未接入",
-    "leftPct": 100.0,
-    "short": "2.0-Code"
-   },
-   {
-    "name": "Doubao-Seed-Translation",
-    "vendor": "字节跳动",
-    "status": "已开通",
-    "left": 500000,
-    "quota": 500000,
-    "role": "未接入",
-    "leftPct": 100.0,
-    "short": "Translation"
-   },
-   {
-    "name": "Doubao-Seed-Evolving",
-    "vendor": "字节跳动",
-    "status": "未开通",
-    "left": 500000,
-    "quota": 500000,
-    "role": "未开通",
-    "leftPct": 100.0,
-    "short": "Evolving"
-   },
-   {
-    "name": "Kimi-K3.1-Pro",
-    "vendor": "Kimi",
-    "status": "已开通",
-    "left": 480663,
-    "quota": 500000,
-    "role": "备用",
-    "leftPct": 96.1,
-    "short": "Kimi-K3.1-Pro"
-   },
-   {
-    "name": "GLM-5.2",
-    "vendor": "智谱AI",
-    "status": "已开通",
-    "left": 493777,
-    "quota": 500000,
-    "role": "备用",
-    "leftPct": 98.8,
-    "short": "GLM-5.2"
-   },
-   {
-    "name": "GLM-5.3-Flash",
-    "vendor": "智谱AI",
-    "status": "已开通",
-    "left": 488357,
-    "quota": 500000,
-    "role": "备用",
-    "leftPct": 97.7,
-    "short": "GLM-5.3-Flash"
-   },
-   {
-    "name": "DeepSeek-V4.1-Flash",
-    "vendor": "DeepSeek",
-    "status": "已开通",
-    "left": 496330,
-    "quota": 500000,
-    "role": "备用",
-    "leftPct": 99.3,
-    "short": "DeepSeek-V4.1-Flash"
-   },
-   {
-    "name": "DeepSeek-V4.1-Flash经济版",
-    "vendor": "DeepSeek",
-    "status": "已开通",
-    "left": 497024,
-    "quota": 500000,
-    "role": "备用",
-    "leftPct": 99.4,
-    "short": "DeepSeek-V4.1-Flash经济版"
-   },
-   {
-    "name": "DeepSeek-V4-Pro正式版",
-    "vendor": "DeepSeek",
-    "status": "已开通",
-    "left": 488705,
-    "quota": 500000,
-    "role": "备用",
-    "leftPct": 97.7,
-    "short": "DeepSeek-V4-Pro正式版"
-   },
-   {
-    "name": "DeepSeek-V4-Flash正式版",
-    "vendor": "DeepSeek",
-    "status": "已开通",
-    "left": 491990,
-    "quota": 500000,
-    "role": "备用",
-    "leftPct": 98.4,
-    "short": "DeepSeek-V4-Flash正式版"
-   },
-   {
-    "name": "DeepSeek-V4-pro",
-    "vendor": "DeepSeek",
-    "status": "已开通",
-    "left": 500000,
-    "quota": 500000,
-    "role": "备用",
-    "leftPct": 100.0,
-    "short": "DeepSeek-V4-pro"
-   }
-  ],
-  "note": "Kimi / 智谱 / DeepSeek 保留开通，仅消耗免费额度，用完自动暂停；站内后端只用豆包 6 个模型。",
-  "source": "open.volcengineapi.com · 只读子用户 lcdc-dash"
- }
+  "volc": {
+    "updated": "11-30 09:29",
+    "account": {
+      "balance": 4.16,
+      "month": "2026-11",
+      "payable": 0.85,
+      "currency": "CNY"
+    },
+    "cost": {
+      "total": 0.85,
+      "items": [
+        {
+          "name": "语音合成-豆包语音合成模型2.0",
+          "payable": 0.85,
+          "catalog": 0.92,
+          "note": "1 条账单"
+        },
+        {
+          "name": "对象存储-资源包",
+          "payable": 0.0,
+          "catalog": 37.14,
+          "note": "1 条账单"
+        }
+      ]
+    },
+    "mode": "安心体验·免费用量·自动暂停 已开启",
+    "count": 18,
+    "opened": 17,
+    "models": [
+      {
+        "name": "Doubao-Seed-2.1-lite",
+        "vendor": "字节跳动",
+        "status": "已开通",
+        "left": 471786,
+        "quota": 500000,
+        "role": "主用·lite",
+        "leftPct": 94.4,
+        "short": "2.1-lite"
+      },
+      {
+        "name": "Doubao-Seed-2.1-turbo",
+        "vendor": "字节跳动",
+        "status": "已开通",
+        "left": 487388,
+        "quota": 500000,
+        "role": "主用·turbo",
+        "leftPct": 97.5,
+        "short": "2.1-turbo"
+      },
+      {
+        "name": "Doubao-Seed-2.1-pro",
+        "vendor": "字节跳动",
+        "status": "已开通",
+        "left": 495821,
+        "quota": 500000,
+        "role": "主用·pro",
+        "leftPct": 99.2,
+        "short": "2.1-pro"
+      },
+      {
+        "name": "Doubao-Seed-2.0-lite",
+        "vendor": "字节跳动",
+        "status": "已开通",
+        "left": 498542,
+        "quota": 500000,
+        "role": "主用·2.0-lite",
+        "leftPct": 99.7,
+        "short": "2.0-lite"
+      },
+      {
+        "name": "Doubao-Seed-2.0-mini",
+        "vendor": "字节跳动",
+        "status": "已开通",
+        "left": 311369,
+        "quota": 500000,
+        "role": "母AI",
+        "leftPct": 62.3,
+        "short": "2.0-mini"
+      },
+      {
+        "name": "Doubao-Seed-Character",
+        "vendor": "字节跳动",
+        "status": "已开通",
+        "left": 497749,
+        "quota": 500000,
+        "role": "主用·角色",
+        "leftPct": 99.5,
+        "short": "Character"
+      },
+      {
+        "name": "Doubao-Seed-2.0-pro",
+        "vendor": "字节跳动",
+        "status": "已开通",
+        "left": 500000,
+        "quota": 500000,
+        "role": "未接入",
+        "leftPct": 100.0,
+        "short": "2.0-pro"
+      },
+      {
+        "name": "Doubao-Seed-2.0-Code",
+        "vendor": "字节跳动",
+        "status": "已开通",
+        "left": 500000,
+        "quota": 500000,
+        "role": "未接入",
+        "leftPct": 100.0,
+        "short": "2.0-Code"
+      },
+      {
+        "name": "Doubao-Seed-Translation",
+        "vendor": "字节跳动",
+        "status": "已开通",
+        "left": 500000,
+        "quota": 500000,
+        "role": "未接入",
+        "leftPct": 100.0,
+        "short": "Translation"
+      },
+      {
+        "name": "Doubao-Seed-Evolving",
+        "vendor": "字节跳动",
+        "status": "未开通",
+        "left": 500000,
+        "quota": 500000,
+        "role": "未开通",
+        "leftPct": 100.0,
+        "short": "Evolving"
+      },
+      {
+        "name": "Kimi-K3.1-Pro",
+        "vendor": "Kimi",
+        "status": "已开通",
+        "left": 480663,
+        "quota": 500000,
+        "role": "备用",
+        "leftPct": 96.1,
+        "short": "Kimi-K3.1-Pro"
+      },
+      {
+        "name": "GLM-5.2",
+        "vendor": "智谱AI",
+        "status": "已开通",
+        "left": 493777,
+        "quota": 500000,
+        "role": "备用",
+        "leftPct": 98.8,
+        "short": "GLM-5.2"
+      },
+      {
+        "name": "GLM-5.3-Flash",
+        "vendor": "智谱AI",
+        "status": "已开通",
+        "left": 488357,
+        "quota": 500000,
+        "role": "备用",
+        "leftPct": 97.7,
+        "short": "GLM-5.3-Flash"
+      },
+      {
+        "name": "DeepSeek-V4.1-Flash",
+        "vendor": "DeepSeek",
+        "status": "已开通",
+        "left": 496330,
+        "quota": 500000,
+        "role": "备用",
+        "leftPct": 99.3,
+        "short": "DeepSeek-V4.1-Flash"
+      },
+      {
+        "name": "DeepSeek-V4.1-Flash经济版",
+        "vendor": "DeepSeek",
+        "status": "已开通",
+        "left": 497024,
+        "quota": 500000,
+        "role": "备用",
+        "leftPct": 99.4,
+        "short": "DeepSeek-V4.1-Flash经济版"
+      },
+      {
+        "name": "DeepSeek-V4-Pro正式版",
+        "vendor": "DeepSeek",
+        "status": "已开通",
+        "left": 488705,
+        "quota": 500000,
+        "role": "备用",
+        "leftPct": 97.7,
+        "short": "DeepSeek-V4-Pro正式版"
+      },
+      {
+        "name": "DeepSeek-V4-Flash正式版",
+        "vendor": "DeepSeek",
+        "status": "已开通",
+        "left": 491990,
+        "quota": 500000,
+        "role": "备用",
+        "leftPct": 98.4,
+        "short": "DeepSeek-V4-Flash正式版"
+      },
+      {
+        "name": "DeepSeek-V4-pro",
+        "vendor": "DeepSeek",
+        "status": "已开通",
+        "left": 500000,
+        "quota": 500000,
+        "role": "备用",
+        "leftPct": 100.0,
+        "short": "DeepSeek-V4-pro"
+      }
+    ],
+    "note": "Kimi / 智谱 / DeepSeek 保留开通，仅消耗免费额度，用完自动暂停；站内后端只用豆包 6 个模型。",
+    "source": "open.volcengineapi.com · 只读子用户 lcdc-dash"
+  }
 }
