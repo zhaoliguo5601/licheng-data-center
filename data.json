@@ -371,10 +371,10 @@
  "capturedAt": "2026-12-02 06:37:56",
  "jd": {
   "source": "app_adb",
-  "updated": "2026-12-02 07:05",
+  "updated": "2026-12-02 07:12",
   "walletBalance": 0.0,
   "giftCard": 0.0,
-  "beans": 4313,
+  "beans": 4316,
   "coupon": 3,
   "orders": {
    "waitPay": 0,
@@ -818,5 +818,5 @@
   "note": "Kimi / 智谱 / DeepSeek 保留开通，仅消耗免费额度，用完自动暂停；站内后端只用豆包 6 个模型。",
   "source": "open.volcengineapi.com · 只读子用户 lcdc-dash"
  },
- "jdUpdated": "2026-12-02 07:05"
+ "jdUpdated": "2026-12-02 07:12"
 }
