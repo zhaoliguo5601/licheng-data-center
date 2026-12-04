@@ -5,6 +5,8 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -27,10 +29,8 @@ import java.net.URL;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 
 /**
  * APP 本体在线升级（OTA）。
@@ -40,7 +40,7 @@ import java.util.concurrent.Future;
  *
  * 下载加固：
  * - 清单单源：CF 主站 version.json（北京镜像已于 2026-11-30 下线）；
- * - 多源择优：并发探测各线路（总预算 4 秒，谁先回谁上），慢的跳过，不再串行干等；
+ * - 多源择优：CF 主站直接开下（不做单独探测），首字节 4.5 秒不到才切 GitHub 兜底；
  * - 低速看门狗：2 秒窗口平均低于 20KB/s 立即断开换线（Range 续传不重下）；
  * - 空转看门狗：读超时 9 秒，卡死就换线；
  * - 下完按 version.json 的 size / md5 校验，不符就删包重下，杜绝装到半截包。
@@ -54,10 +54,11 @@ public class UpdateManager {
     private static final int MAX_RETRY = 3;
     private static final int CONNECT_TIMEOUT = 8000;
     private static final int READ_TIMEOUT = 9000;
+    /** 首字节预算：CF 实测 0.3 秒就回，4.5 秒还不来就判定这条线不可用，直接换兜底。 */
+    private static final int FIRST_BYTE_TIMEOUT = 4500;
     private static final long[] RETRY_DELAYS_MS = {1200L, 2500L, 4000L};
     private static final long SWITCH_DELAY_MS = 900L;
     private static final double SLOW_BYTES_PER_SEC = 20000.0;
-    private static final long PROBE_BUDGET_MS = 4000L;
 
     private static File pendingApk;
     private static volatile boolean cancelled = false;
@@ -66,6 +67,13 @@ public class UpdateManager {
 
     public static void checkForUpdate(final Activity activity) {
         if (activity == null) return;
+        // 冷启动很频繁，6 小时内不重复拉清单，省流量也少一次唤醒
+        final android.content.SharedPreferences sp =
+                activity.getSharedPreferences("lcdc", Context.MODE_PRIVATE);
+        long last = sp.getLong("otaCheckAt", 0);
+        if (System.currentTimeMillis() - last < 6L * 3600 * 1000) return;
+        sp.edit().putLong("otaCheckAt", System.currentTimeMillis()).apply();
+
         final int localCode;
         try {
             localCode = activity.getPackageManager()
@@ -160,7 +168,7 @@ public class UpdateManager {
                 }
             });
             otaDialog.show();
-            otaDialog.setStatus("正在探测 " + urls.size() + " 条线路…");
+            otaDialog.setStatus("正在连接 " + labelOf(urls.get(0)) + "…");
         });
 
         IO.execute(() -> {
@@ -168,7 +176,18 @@ public class UpdateManager {
             File apk = new File(activity.getCacheDir(), "update-" + versionName + ".apk");
             File legacy = new File(activity.getCacheDir(), "update.apk");
             try { if (legacy.exists()) legacy.delete(); } catch (Exception ignored) {}
-            if (apk.exists() && size > 0 && apk.length() >= size) {
+            // 上次下完但没装成：完整就直接装，别白下 5.8MB
+            if (apk.exists() && size > 0 && apk.length() == size
+                    && (md5.isEmpty() || md5.equalsIgnoreCase(md5Of(apk)))) {
+                pendingApk = apk;
+                MAIN.post(() -> {
+                    dismissProgress();
+                    requestInstallPermission(activity, apk);
+                });
+                return;
+            }
+            // 残包或校验不过的旧包：删了重下，防止 Range 续传把坏字节拼进去
+            if (apk.exists()) {
                 try { apk.delete(); } catch (Exception ignored) {}
             }
 
@@ -191,74 +210,32 @@ public class UpdateManager {
     }
 
     /**
-     * 并发探测各线路：全部同时发 Range 0-0，总预算 4 秒；先回的成功者优先，
-     * 已有可用线路后再给更快的 300ms 机会就收手，不在慢线路上白等。
+     * 线路顺序：CF 主站在前，GitHub 只兜底。
+     * 这里刻意不再先单独发探测请求——探测本身要一次完整往返（0.3~1.5 秒），
+     * 期间进度条只能停在 0%，看着就像卡死。
+     * 现在直接拿主站开下，把“探测”和“下载”合成一次请求：
+     * 首字节 4.5 秒不到才判定线路不可用，那时才换兜底。
      */
-    private static String pickSource(List<String> urls) {
-        if (urls.size() <= 1) return urls.isEmpty() ? null : urls.get(0);
-        final List<String> list = urls;
-        ExecutorService pool = Executors.newFixedThreadPool(list.size());
-        List<Future<Long>> futures = new ArrayList<>();
-        for (String u : list) {
-            futures.add(pool.submit((Callable<Long>) () -> {
-                long t0 = System.currentTimeMillis();
-                HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
-                c.setConnectTimeout(4000);
-                c.setReadTimeout(4000);
-                c.setInstanceFollowRedirects(true);
-                c.setRequestProperty("Range", "bytes=0-0");
-                c.setRequestProperty("Accept-Encoding", "identity");
-                int code = c.getResponseCode();
-                InputStream is = c.getInputStream();
-                byte[] b = new byte[8];
-                is.read(b);
-                is.close();
-                c.disconnect();
-                return (code == 200 || code == 206) ? (System.currentTimeMillis() - t0) : Long.MAX_VALUE;
-            }));
+    private static List<String> orderSources(List<String> urls) {
+        List<String> primary = new ArrayList<>();
+        List<String> fallback = new ArrayList<>();
+        for (String u : urls) {
+            if (u.contains("pages.dev")) primary.add(u); else fallback.add(u);
         }
-
-        String best = null;
-        long bestMs = Long.MAX_VALUE;
-        long deadline = System.currentTimeMillis() + PROBE_BUDGET_MS;
-        long firstOkAt = 0;
-        while (System.currentTimeMillis() < deadline) {
-            boolean allDone = true;
-            for (int i = 0; i < futures.size(); i++) {
-                Future<Long> f = futures.get(i);
-                if (!f.isDone()) { allDone = false; continue; }
-                try {
-                    long ms = f.get();
-                    if (ms < bestMs && ms != Long.MAX_VALUE) {
-                        bestMs = ms;
-                        best = list.get(i);
-                        if (firstOkAt == 0) firstOkAt = System.currentTimeMillis();
-                    }
-                } catch (Exception ignored) {}
-            }
-            if (allDone) break;
-            if (best != null && System.currentTimeMillis() - firstOkAt > 300) break;
-            sleep(60);
-        }
-        pool.shutdownNow();
-        if (best != null) return best;
-        // 全部探测失败：按清单给出的顺序硬试（GitHub 直链 → CF 主站）
-        return list.get(0);
+        primary.addAll(fallback);
+        return primary;
     }
 
     private static String labelOf(String url) {
         if (url == null) return "未知";
-        if (url.contains("github.com")) return "GitHub 直连（国内较快）";
-        if (url.contains("pages.dev")) return "Cloudflare 主站";
+        if (url.contains("pages.dev")) return "CF 主站";
+        if (url.contains("github.com")) return "GitHub 直连（兜底）";
         return "备用线路";
     }
 
     private static File downloadWithRetry(OtaDialog dlg, List<String> urls, File apk,
                                           long expectedSize, String expectedMd5) throws Exception {
-        String best = pickSource(urls);
-        List<String> order = new ArrayList<>();
-        if (best != null) order.add(best);
-        for (String u : urls) if (!u.equals(best)) order.add(u);
+        List<String> order = orderSources(urls);
 
         Exception last = null;
         for (int li = 0; li < order.size(); li++) {
@@ -268,7 +245,7 @@ public class UpdateManager {
             for (int attempt = 1; attempt <= MAX_RETRY; attempt++) {
                 if (cancelled) throw new Exception("已取消");
                 try {
-                    File f = downloadOnce(dlg, url, apk);
+                    File f = downloadOnce(dlg, url, apk, attempt == 1 ? FIRST_BYTE_TIMEOUT : READ_TIMEOUT);
                     verify(f, expectedSize, expectedMd5);
                     return f;
                 } catch (Exception e) {
@@ -315,12 +292,12 @@ public class UpdateManager {
     /**
      * 单次下载：支持 Range 续传；2 秒慢速窗口 < 20KB/s 就断开换线，9 秒无数据也换线。
      */
-    private static File downloadOnce(OtaDialog dlg, String apkUrl, File apk) throws Exception {
+    private static File downloadOnce(OtaDialog dlg, String apkUrl, File apk, int readTimeoutMs) throws Exception {
         long existing = apk.exists() ? apk.length() : 0;
         HttpURLConnection conn = (HttpURLConnection) new URL(apkUrl).openConnection();
         activeConn = conn;
         conn.setConnectTimeout(CONNECT_TIMEOUT);
-        conn.setReadTimeout(READ_TIMEOUT);
+        conn.setReadTimeout(readTimeoutMs);
         conn.setInstanceFollowRedirects(true);
         conn.setRequestProperty("Accept-Encoding", "identity");
         if (existing > 0) conn.setRequestProperty("Range", "bytes=" + existing + "-");
@@ -438,15 +415,40 @@ public class UpdateManager {
         return true;
     }
 
+    /**
+     * 比对更新包与本机安装包的签名。
+     * md5 和下载地址来自同一份清单，清单被改就一起被改，等于没有校验；
+     * 签名对不上说明包不是我们用同一把私钥打出来的，一律拒装。
+     */
+    private static boolean signatureMatches(Context ctx, File apk) {
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            PackageInfo cur = pm.getPackageInfo(ctx.getPackageName(), PackageManager.GET_SIGNATURES);
+            PackageInfo neu = pm.getPackageArchiveInfo(apk.getAbsolutePath(), PackageManager.GET_SIGNATURES);
+            if (cur == null || neu == null) return false;
+            if (cur.signatures == null || neu.signatures == null) return false;
+            if (cur.signatures.length == 0 || neu.signatures.length == 0) return false;
+            return cur.signatures[0].equals(neu.signatures[0]);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     private static void installApk(Activity activity, File apk) {
         try {
+            // 最后一道闸：清单和包来自同一个站，md5 挡不住投毒，签名才挡得住
+            if (!signatureMatches(activity, apk)) {
+                try { apk.delete(); } catch (Exception ignored) {}
+                showError(activity, "更新包签名与本机不一致，已拒绝安装（可能被替换过）", null);
+                return;
+            }
             Uri uri = FileProvider.getUriForFile(
                     activity, activity.getPackageName() + ".fileprovider", apk);
-            Intent intent = new Intent(Intent.ACTION_INSTALL_PACKAGE);
+            // ACTION_INSTALL_PACKAGE 已废弃，部分 ROM 上直接 no-op；ACTION_VIEW 是现在的标准姿势
+            Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setDataAndType(uri, "application/vnd.android.package-archive");
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            intent.putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, false);
 
             if (activity.getPackageManager().resolveActivity(intent, 0) == null) {
                 showError(activity, "未找到可用的安装器，请手动打开下载的更新包安装", null);
