@@ -50,13 +50,26 @@ def tos_client():
     return c, env["TOS_BUCKET"]
 
 
+def is_keep(r):
+    """发行说明里单独一行 keep（或 KEEP）表示永久保留，不参与滚动删除，也不占名额。"""
+    txt = (r.get("body") or "") + "\n" + (r.get("name") or "")
+    for line in txt.splitlines():
+        if line.strip().lower() == "keep":
+            return True
+    return False
+
+
 def main():
     rels = api(f"/repos/{REPO}/releases?per_page=100")
-    if len(rels) <= KEEP:
-        print(f"发行版 {len(rels)} 个，未超 {KEEP}，不动")
+    keeps = [r for r in rels if is_keep(r)]
+    others = [r for r in rels if not is_keep(r)]
+    if keeps:
+        print("永久保留：", ", ".join(r["tag_name"] for r in keeps))
+    if len(others) <= KEEP:
+        print(f"常规发行版 {len(others)} 个，未超 {KEEP}，不动")
         return
-    stale = rels[KEEP:]
-    print(f"发行版 {len(rels)} 个，归档并删除最旧 {len(stale)} 个")
+    stale = others[KEEP:]
+    print(f"常规发行版 {len(others)} 个，归档并删除最旧 {len(stale)} 个")
     c, bucket = tos_client()
     for r in stale:
         for a in r.get("assets", []):
