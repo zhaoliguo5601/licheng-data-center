@@ -6,7 +6,7 @@
 
 | 位置 | 放什么 | 谁能开 |
 |---|---|---|
-| GitHub 私有仓 `zhaoliguo5601/licheng-keys` | 全部加密件（三个 keystore、`agent_token`、`bailian.env`、`bw.env`）+ 对照表 | 只有授权账号；仓本身私有，双重锁 |
+| GitHub 私有仓 `zhaoliguo5601/licheng-keys` | 3 个 keystore `.enc`、`bailian.env.enc`、`bw.env.enc`、`small-secrets.tar.enc`（内含 `agent_token`、`bw.env`、`bailian.env`）+ README | 只有授权账号；仓本身私有，双重锁 |
 | TOS `licheng-ledger-backup` → `keys/` | 同上，异地副本 | 需 AK/SK |
 | 本机 `~/.lcdc/keys/`（600） | 明文权威副本（三个 keystore、`keystore-credentials.txt`、`signing.properties`） | 只本机 |
 | Bitwarden | 解密口令（条目「立橙密钥仓 licheng-keys 解密口令」）+ 各站点账号 | 主密码在 `~/.lcdc/bw.env` |
