@@ -1,6 +1,6 @@
 {
   "aliyun": {
-    "updated": "2026-12-11 23:27",
+    "updated": "2026-12-11 23:39",
     "instances": [
       {
         "instanceId": "i-2ze519nh00d4m0gulmnz",
@@ -16,8 +16,8 @@
         "publicIp": "101.200.229.90",
         "privateIp": "172.25.234.150",
         "created": "2026-11-27T06:01Z",
-        "cpu": 10.1,
-        "mem": 34.9,
+        "cpu": 4.2,
+        "mem": 34.5,
         "disk": 79.0
       }
     ],
@@ -50,8 +50,8 @@
     "publicIp": "101.200.229.90",
     "privateIp": "172.25.234.150",
     "created": "2026-11-27T06:01Z",
-    "cpu": 10.1,
-    "mem": 34.9,
+    "cpu": 4.2,
+    "mem": 34.5,
     "disk": 79.0,
     "count": 1,
     "cost": {
@@ -81,8 +81,8 @@
         },
         {
           "name": "表格存储",
-          "catalog": 0.004,
-          "payable": 0.004,
+          "catalog": 0.0041,
+          "payable": 0.0041,
           "note": "KV 落库"
         },
         {
@@ -95,7 +95,7 @@
       ],
       "source": "BssOpenApi · 实时"
     },
-    "costUpdated": "2026-12-11 23:27",
+    "costUpdated": "2026-12-11 23:39",
     "trial": {
       "quota": 300,
       "used": 43.476,
@@ -116,7 +116,7 @@
     }
   },
   "updated": "2026-12-11",
-  "genAt": "12-11 23:27",
+  "genAt": "12-11 23:39",
   "meters": [
     {
       "name": "*凌志",
@@ -142,16 +142,6 @@
     }
   ],
   "drives": [
-    {
-      "name": "百度网盘",
-      "key": "baidu",
-      "color": "#3b82f6",
-      "ico": "百",
-      "files": 0,
-      "bytes": 0,
-      "gb": 0.0,
-      "pct": 0.0
-    },
     {
       "name": "阿里云盘",
       "key": "ali",
@@ -308,12 +298,12 @@
     "branch": "main",
     "language": "Python",
     "files": 86,
-    "commits": 325,
+    "commits": 326,
     "branches": 3,
     "stars": 0,
     "forks": 0,
     "url": "https://github.com/zhaoliguo5601/licheng-data-center",
-    "updated": "12-11 23:27",
+    "updated": "12-11 23:39",
     "types": [
       {
         "name": "Python",
@@ -338,6 +328,11 @@
     ],
     "recent": [
       {
+        "sha": "14d82e3",
+        "msg": "data: 2026-12-11 23:28 自动刷新快照",
+        "time": "12-11 23:28"
+      },
+      {
         "sha": "f6a765b",
         "msg": "data: 2026-12-11 23:27 自动刷新快照",
         "time": "12-11 23:27"
@@ -361,15 +356,10 @@
         "sha": "d77db11",
         "msg": "docs: 同步单卷",
         "time": "12-11 15:47"
-      },
-      {
-        "sha": "dbdfb8d",
-        "msg": "docs: 台账补 2.1.297-2.1.302 星环待机导演段与红米升 302 记录",
-        "time": "12-11 10:40"
       }
     ]
   },
-  "capturedAt": "2026-12-11 23:27:48",
+  "capturedAt": "2026-12-11 23:39:31",
   "jd": {
     "source": "browser_session",
     "updated": "2026-11-29 21:41",
@@ -589,7 +579,7 @@
     "snapany": {
       "balance": 43,
       "note": "",
-      "updated": "2026-12-11 23:27"
+      "updated": "2026-12-11 23:39"
     },
     "recent": [
       {
@@ -611,29 +601,16 @@
     ]
   },
   "volc": {
-    "updated": "11-30 09:29",
+    "updated": "12-11 23:27",
     "account": {
-      "balance": 4.16,
-      "month": "2026-11",
-      "payable": 0.85,
+      "balance": 3.81,
+      "month": "2026-12",
+      "payable": 0.0,
       "currency": "CNY"
     },
     "cost": {
-      "total": 0.85,
-      "items": [
-        {
-          "name": "语音合成-豆包语音合成模型2.0",
-          "payable": 0.85,
-          "catalog": 0.92,
-          "note": "1 条账单"
-        },
-        {
-          "name": "对象存储-资源包",
-          "payable": 0.0,
-          "catalog": 37.14,
-          "note": "1 条账单"
-        }
-      ]
+      "total": 0.0,
+      "items": []
     },
     "mode": "安心体验·免费用量·自动暂停 已开启",
     "count": 18,
