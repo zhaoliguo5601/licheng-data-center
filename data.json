@@ -1,6 +1,6 @@
 {
   "aliyun": {
-    "updated": "2026-12-11 23:26",
+    "updated": "2026-12-11 23:27",
     "instances": [
       {
         "instanceId": "i-2ze519nh00d4m0gulmnz",
@@ -16,8 +16,8 @@
         "publicIp": "101.200.229.90",
         "privateIp": "172.25.234.150",
         "created": "2026-11-27T06:01Z",
-        "cpu": 11.3,
-        "mem": 34.5,
+        "cpu": 10.1,
+        "mem": 34.9,
         "disk": 79.0
       }
     ],
@@ -50,8 +50,8 @@
     "publicIp": "101.200.229.90",
     "privateIp": "172.25.234.150",
     "created": "2026-11-27T06:01Z",
-    "cpu": 11.3,
-    "mem": 34.5,
+    "cpu": 10.1,
+    "mem": 34.9,
     "disk": 79.0,
     "count": 1,
     "cost": {
@@ -95,7 +95,7 @@
       ],
       "source": "BssOpenApi · 实时"
     },
-    "costUpdated": "2026-12-11 23:26",
+    "costUpdated": "2026-12-11 23:27",
     "trial": {
       "quota": 300,
       "used": 43.476,
@@ -116,7 +116,7 @@
     }
   },
   "updated": "2026-12-11",
-  "genAt": "12-11 23:26",
+  "genAt": "12-11 23:27",
   "meters": [
     {
       "name": "*凌志",
@@ -308,12 +308,12 @@
     "branch": "main",
     "language": "Python",
     "files": 86,
-    "commits": 324,
+    "commits": 325,
     "branches": 3,
     "stars": 0,
     "forks": 0,
     "url": "https://github.com/zhaoliguo5601/licheng-data-center",
-    "updated": "12-11 23:26",
+    "updated": "12-11 23:27",
     "types": [
       {
         "name": "Python",
@@ -338,6 +338,11 @@
     ],
     "recent": [
       {
+        "sha": "f6a765b",
+        "msg": "data: 2026-12-11 23:27 自动刷新快照",
+        "time": "12-11 23:27"
+      },
+      {
         "sha": "eeb5a7e",
         "msg": "data: 2026-12-11 23:25 自动刷新快照",
         "time": "12-11 23:25"
@@ -361,15 +366,10 @@
         "sha": "dbdfb8d",
         "msg": "docs: 台账补 2.1.297-2.1.302 星环待机导演段与红米升 302 记录",
         "time": "12-11 10:40"
-      },
-      {
-        "sha": "d1f6114",
-        "msg": "docs: 红米 stay_on 置 0，三端熄屏口径统一",
-        "time": "12-11 01:09"
       }
     ]
   },
-  "capturedAt": "2026-12-11 23:26:50",
+  "capturedAt": "2026-12-11 23:27:48",
   "jd": {
     "source": "browser_session",
     "updated": "2026-11-29 21:41",
@@ -589,7 +589,7 @@
     "snapany": {
       "balance": 43,
       "note": "",
-      "updated": "2026-12-11 23:26"
+      "updated": "2026-12-11 23:27"
     },
     "recent": [
       {
