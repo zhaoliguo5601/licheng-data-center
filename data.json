@@ -1,6 +1,6 @@
 {
   "aliyun": {
-    "updated": "2026-12-11 23:25",
+    "updated": "2026-12-11 23:26",
     "instances": [
       {
         "instanceId": "i-2ze519nh00d4m0gulmnz",
@@ -16,7 +16,7 @@
         "publicIp": "101.200.229.90",
         "privateIp": "172.25.234.150",
         "created": "2026-11-27T06:01Z",
-        "cpu": 4.5,
+        "cpu": 11.3,
         "mem": 34.5,
         "disk": 79.0
       }
@@ -50,7 +50,7 @@
     "publicIp": "101.200.229.90",
     "privateIp": "172.25.234.150",
     "created": "2026-11-27T06:01Z",
-    "cpu": 4.5,
+    "cpu": 11.3,
     "mem": 34.5,
     "disk": 79.0,
     "count": 1,
@@ -95,7 +95,7 @@
       ],
       "source": "BssOpenApi · 实时"
     },
-    "costUpdated": "2026-12-11 23:25",
+    "costUpdated": "2026-12-11 23:26",
     "trial": {
       "quota": 300,
       "used": 43.476,
@@ -116,7 +116,7 @@
     }
   },
   "updated": "2026-12-11",
-  "genAt": "12-11 23:25",
+  "genAt": "12-11 23:26",
   "meters": [
     {
       "name": "*凌志",
@@ -307,13 +307,13 @@
     "private": true,
     "branch": "main",
     "language": "Python",
-    "files": 87,
-    "commits": 251,
+    "files": 86,
+    "commits": 324,
     "branches": 3,
     "stars": 0,
     "forks": 0,
     "url": "https://github.com/zhaoliguo5601/licheng-data-center",
-    "updated": "12-11 23:25",
+    "updated": "12-11 23:26",
     "types": [
       {
         "name": "Python",
@@ -338,38 +338,38 @@
     ],
     "recent": [
       {
-        "sha": "79c23ce",
-        "msg": "每日签到 12-03",
-        "time": "12-03 03:48"
+        "sha": "eeb5a7e",
+        "msg": "data: 2026-12-11 23:25 自动刷新快照",
+        "time": "12-11 23:25"
       },
       {
-        "sha": "d53bbee",
-        "msg": "京东刮卡签到 beans 4317；国网两户电费电量落库",
-        "time": "12-02 07:36"
+        "sha": "e90b3b3",
+        "msg": "docs: 同步单卷",
+        "time": "12-11 21:50"
       },
       {
-        "sha": "04478a9",
-        "msg": "国网APP取数+签到：两户电费电量/余额/签到金725",
-        "time": "12-02 07:21"
+        "sha": "66fa397",
+        "msg": "docs: 同步单卷",
+        "time": "12-11 21:30"
       },
       {
-        "sha": "4f14182",
-        "msg": "淘粉吧APP签到：金币39→49(本月第1天)",
-        "time": "12-02 07:10"
+        "sha": "d77db11",
+        "msg": "docs: 同步单卷",
+        "time": "12-11 15:47"
       },
       {
-        "sha": "8bafb45",
-        "msg": "京东APP签到+领3豆：beans 4313→4316 到账",
-        "time": "12-02 07:03"
+        "sha": "dbdfb8d",
+        "msg": "docs: 台账补 2.1.297-2.1.302 星环待机导演段与红米升 302 记录",
+        "time": "12-11 10:40"
       },
       {
-        "sha": "ed8df1c",
-        "msg": "京东APP端签到+领3京豆落库(beans 4313)；联通APP取数同步",
-        "time": "12-02 07:02"
+        "sha": "d1f6114",
+        "msg": "docs: 红米 stay_on 置 0，三端熄屏口径统一",
+        "time": "12-11 01:09"
       }
     ]
   },
-  "capturedAt": "2026-12-11 23:25:16",
+  "capturedAt": "2026-12-11 23:26:50",
   "jd": {
     "source": "browser_session",
     "updated": "2026-11-29 21:41",
@@ -589,7 +589,7 @@
     "snapany": {
       "balance": 43,
       "note": "",
-      "updated": "2026-12-11 23:25"
+      "updated": "2026-12-11 23:26"
     },
     "recent": [
       {
